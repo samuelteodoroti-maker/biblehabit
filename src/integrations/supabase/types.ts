@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -27,6 +27,7 @@ export type Database = {
           resource_type: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id: string
@@ -73,6 +74,7 @@ export type Database = {
           updated_at: string | null
           version: string
         }
+        ComputedFields: never
         Insert: {
           accessibility_changes?: string[] | null
           categories?: string[] | null
@@ -123,6 +125,7 @@ export type Database = {
           testament: string
           usfm: string
         }
+        ComputedFields: never
         Insert: {
           canonical_order: number
           chapter_count: number
@@ -149,6 +152,7 @@ export type Database = {
           chapter_number: number
           verse_count: number
         }
+        ComputedFields: never
         Insert: {
           book_usfm: string
           chapter_number: number
@@ -175,6 +179,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           group_id: string
           joined_at?: string
@@ -203,6 +208,7 @@ export type Database = {
           message: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           group_id: string
@@ -238,6 +244,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar?: string | null
           created_at?: string
@@ -277,6 +284,7 @@ export type Database = {
           updated_at: string
           youversion_link: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -319,6 +327,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -356,6 +365,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapters_count?: number
           chapters_text?: string | null
@@ -395,6 +405,7 @@ export type Database = {
           start_verse: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           created_at?: string | null
@@ -445,6 +456,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           books_today?: string | null
           completed_days?: number
@@ -488,6 +500,7 @@ export type Database = {
           status: string | null
           target_user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           closed_at?: string | null
@@ -518,6 +531,7 @@ export type Database = {
           metadata: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           event_type: string
@@ -543,6 +557,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -572,6 +587,7 @@ export type Database = {
           name: string | null
           total_chapters_read: number | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           current_streak?: number | null
