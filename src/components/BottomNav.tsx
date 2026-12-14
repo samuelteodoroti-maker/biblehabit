@@ -18,7 +18,7 @@ export function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background desk:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <ul className="mx-auto flex max-w-lg items-stretch px-2">
+      <ul className="mx-auto flex max-w-lg items-stretch px-1 min-[350px]:px-2">
         {tabs.map(({ to, label, icon: Icon }) => (
           <li key={to} className="min-w-0 flex-1">
             <Link
@@ -33,7 +33,7 @@ export function BottomNav() {
                   <span className="absolute -right-1.5 -top-0.5 h-2 w-2 rounded-full bg-primary" aria-label="Nova atualização disponível" />
                 )}
               </span>
-              <span className="max-w-full truncate px-1 leading-none">{label}</span>
+              <span className="max-w-full truncate leading-none">{label}</span>
             </Link>
           </li>
         ))}

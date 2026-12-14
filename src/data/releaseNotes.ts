@@ -32,6 +32,32 @@ export type ReleaseNote = {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.10.0",
+    date: "2026-12-14",
+    title: "A Bíblia dentro do app",
+    summary: "Agora você lê a Bíblia Almeida 1911 dentro do Bible Habit e pode seguir o ano litúrgico e os planos de Fundamentos.",
+    features: [
+      "Leitor da Bíblia em tela cheia, com a Almeida 1911 em domínio público: escolha de livro e capítulo, anterior e próximo, tamanho da letra, busca no livro e continuar de onde parou.",
+      "\"Marcar como lido\" no fim de cada capítulo.",
+      "Em cada versículo: destaque em 4 cores, salvar, anotar, copiar e compartilhar. Tudo fica visível só para você.",
+      "Baixe um livro para ler sem internet. Leituras marcadas sem internet são enviadas depois, sem duplicar.",
+      "Ano litúrgico: comece um tempo ou o ano completo, marque cada leitura e veja as leituras anteriores.",
+      "Fundamentos: comece um plano, marque cada dia, veja o andamento e conclua.",
+      "Opção em Ajustes para mostrar a semana do ano litúrgico na tela inicial.",
+    ],
+    improvements: [
+      "O versículo do dia usa o texto da Almeida 1911.",
+      "Os botões de leitura abrem o leitor do app; o YouVersion continua como opção.",
+      "Suporte e Apoie com o mesmo visual da tela inicial.",
+      "No menu de baixo, \"Comunidade\" virou \"Grupos\".",
+    ],
+    fixes: [
+      "A tela Ano litúrgico tinha margem dobrada.",
+      "Etiquetas em maiúsculas e textos menores que 12 px foram corrigidos.",
+      "O aviso de nova versão mostrava uma versão antiga e aparecia para quem nunca tinha usado o app.",
+    ],
+  },
+  {
     version: "1.9.0",
     date: "2026-12-14",
     title: "Novo selo e planos de Fundamentos",

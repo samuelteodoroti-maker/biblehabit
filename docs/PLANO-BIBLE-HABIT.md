@@ -12,15 +12,17 @@ COMO TRABALHAR
 
 
 ## PARTE 1: AJUSTES NO QUE JÁ ESTÁ NO AR
-- [ ] 1. No menu de baixo, "Comunidade" aparece cortado ("Comunid...") em 320 e 390 px. Troque o texto por "Grupos".
-- [ ] 2. A tela Ano litúrgico tem margem de 40 px, o dobro das outras. Use 20 px (16 px em telas menores que 350 px).
-- [ ] 3. Suporte e Apoie ainda têm cartão dentro de cartão, textos centralizados e títulos que começam em 3 distâncias diferentes. Deixe no padrão da tela inicial: tudo à esquerda, na mesma margem, separado por linhas finas.
-- [ ] 4. Retire as etiquetas em maiúsculas que sobraram, como "LINKS RÁPIDOS", "OU CONTINUE COM", "LEITURA DE HOJE" e "VERSÃO". Nenhum texto menor que 12 px.
+- [x] 1. No menu de baixo, "Comunidade" aparece cortado ("Comunid...") em 320 e 390 px. Troque o texto por "Grupos".
+- [x] 2. A tela Ano litúrgico tem margem de 40 px, o dobro das outras. Use 20 px (16 px em telas menores que 350 px).
+- [x] 3. Suporte e Apoie ainda têm cartão dentro de cartão, textos centralizados e títulos que começam em 3 distâncias diferentes. Deixe no padrão da tela inicial: tudo à esquerda, na mesma margem, separado por linhas finas.
+- [x] 4. Retire as etiquetas em maiúsculas que sobraram, como "LINKS RÁPIDOS", "OU CONTINUE COM", "LEITURA DE HOJE" e "VERSÃO". Nenhum texto menor que 12 px.
 - [ ] 5. A faixa do topo ainda anuncia a versão 1.5.0. Use a versão mais nova de /novidades. A faixa e a janela "O que há de novo" só aparecem para quem está logado e já usou uma versão anterior.
-- [ ] 6. O versículo do dia diz "Almeida", mas "Ler Hebreus 13" abre a NTLH no YouVersion. A Parte 3 resolve: o botão deve abrir o leitor do app.
+- [x] 6. O versículo do dia diz "Almeida", mas "Ler Hebreus 13" abre a NTLH no YouVersion. A Parte 3 resolve: o botão deve abrir o leitor do app.
 - [ ] 7. Ano litúrgico: hoje a tela só mostra as leituras. Falta seguir de verdade: botão para começar cada tempo e o "Ano completo", progresso salvo por ano, "Leituras anteriores" e a opção "Mostrar o ano litúrgico na tela inicial" em Ajustes.
 - [ ] 8. Fundamentos: hoje os três planos são só uma lista de links. Permita começar, marcar cada dia como lido, ver o andamento e concluir.
 
+
+Feito, mas falta testar com uma conta (não marcado): Parte 1 itens 5, 7 e 8; Parte 3 itens 6, 7 e 8.
 
 ## PARTE 2: CONTA E PRIVACIDADE
 - [ ] 1. "Esqueci minha senha" completo: pedir e-mail, receber link e criar senha nova. Mostre a mesma mensagem, exista ou não a conta.
@@ -30,14 +32,14 @@ COMO TRABALHAR
 
 
 ## PARTE 3: A BÍBLIA DENTRO DO APP
-- [ ] 1. Use a Almeida de 1911 com ortografia atualizada, em domínio público (CC0). São 66 arquivos, um por livro:
+- [x] 1. Use a Almeida de 1911 com ortografia atualizada, em domínio público (CC0). São 66 arquivos, um por livro:
 https://github.com/RomuloCSR/biblia-almeida-arc-1911-site/tree/443da2bfe516a6d4d0db4f89e561feb11c84e106/texto/json
 Exemplo: https://raw.githubusercontent.com/RomuloCSR/biblia-almeida-arc-1911-site/443da2bfe516a6d4d0db4f89e561feb11c84e106/texto/json/01-GEN.json
 Cada item tem livro, cap, vers e texto. 1 e 2 Tessalonicenses são 1TS e 2TS no app, mas 52-1TH e 53-2TH nos arquivos.
-- [ ] 2. Guarde os arquivos no projeto, carregados só quando a pessoa abrir o livro. Confira: 66 livros, 1.189 capítulos e 31.104 versículos. Se não conseguir baixar, pule esta parte e me avise.
-- [ ] 3. Único ajuste: junte Apocalipse 12:18 ao começo do 13:1, para bater com a contagem do app. Não mude nenhuma outra palavra.
-- [ ] 4. Troque os 86 textos do versículo do dia pelos desse arquivo, mantendo as referências. Vários textos atuais são iguais aos de uma tradução com direitos autorais.
-- [ ] 5. Onde houver texto bíblico, escreva "Almeida 1911". Em Ajustes: "Bíblia Almeida, edição de 1911, em domínio público, com ortografia atualizada pelo projeto biblialivre.app.br".
+- [x] 2. Guarde os arquivos no projeto, carregados só quando a pessoa abrir o livro. Confira: 66 livros, 1.189 capítulos e 31.104 versículos. Se não conseguir baixar, pule esta parte e me avise.
+- [x] 3. Único ajuste: junte Apocalipse 12:18 ao começo do 13:1, para bater com a contagem do app. Não mude nenhuma outra palavra.
+- [x] 4. Troque os 86 textos do versículo do dia pelos desse arquivo, mantendo as referências. Vários textos atuais são iguais aos de uma tradução com direitos autorais.
+- [x] 5. Onde houver texto bíblico, escreva "Almeida 1911". Em Ajustes: "Bíblia Almeida, edição de 1911, em domínio público, com ortografia atualizada pelo projeto biblialivre.app.br".
 - [ ] 6. Leitor em tela cheia cor de papel: escolher livro e capítulo, anterior e próximo, tamanho da letra, busca, continuar de onde parei e "Marcar como lido" no fim. Todos os botões de leitura do app abrem nele. O YouVersion vira opção secundária.
 - [ ] 7. Em cada versículo: destacar em 4 cores, salvar, anotar, copiar e compartilhar. Tudo privado.
 - [ ] 8. Permita baixar livros para ler sem internet. Leituras marcadas sem internet são enviadas depois, sem duplicar.

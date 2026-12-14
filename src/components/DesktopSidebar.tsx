@@ -7,7 +7,7 @@ const items = [
   { to: "/", label: "Início", icon: Home },
   { to: "/progress", label: "Planos", icon: Bookmark },
   { to: "/statistics", label: "Progresso", icon: ChartNoAxesColumnIncreasing },
-  { to: "/groups", label: "Comunidade", icon: Users },
+  { to: "/groups", label: "Grupos", icon: Users },
   { to: "/novidades", label: "Novidades", icon: Bell },
   { to: "/support", label: "Suporte", icon: HelpCircle },
   { to: "/settings", label: "Ajustes", icon: Settings },

@@ -204,12 +204,10 @@ function ReaderPage() {
         <div className="screen-x mx-auto grid h-14 max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1">
           <Link to="/" className={iconBtn} aria-label="Voltar ao início"><ArrowLeft className="h-5 w-5" /></Link>
           <button type="button" onClick={() => { setPickBook(null); setPickerOpen(true); }}
-            className="min-w-0 truncate rounded-[var(--radius)] px-2 py-2 text-left font-serif text-lg hover:bg-paper-line/40" aria-label="Escolher livro e capítulo">
+            className="min-w-0 rounded-[var(--radius)] px-2 py-1 text-left font-serif text-[17px] leading-tight hover:bg-paper-line/40 [overflow-wrap:anywhere]" aria-label="Escolher livro e capítulo">
             {bookName} {chapter}
           </button>
           <div className="flex items-center">
-            <button type="button" className={iconBtn} onClick={() => changeFont(-1)} aria-label="Diminuir letra"><Minus className="h-4 w-4" /></button>
-            <button type="button" className={iconBtn} onClick={() => changeFont(1)} aria-label="Aumentar letra"><Plus className="h-4 w-4" /></button>
             <button type="button" className={iconBtn} onClick={() => setSearchOpen(true)} aria-label="Buscar"><Search className="h-5 w-5" /></button>
             <button type="button" className={cn(iconBtn, downloaded && "text-paper-number")} onClick={toggleDownload}
               aria-label={downloaded ? `Remover ${bookName} do aparelho` : `Baixar ${bookName} para ler sem internet`}>
@@ -221,7 +219,14 @@ function ReaderPage() {
 
       <main className="screen-x mx-auto max-w-2xl pb-40 pt-6">
         <h1 className="font-serif text-[32px] leading-tight">{bookName} <span className="text-paper-number">{chapter}</span></h1>
-        <p className="mt-1 font-mono text-xs text-ink-muted">{BIBLE_TEXT_LABEL}</p>
+        <div className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+          <p className="font-mono text-xs text-ink-muted">{BIBLE_TEXT_LABEL}</p>
+          <div className="flex items-center" role="group" aria-label="Tamanho da letra">
+            <button type="button" className={iconBtn} onClick={() => changeFont(-1)} aria-label="Diminuir letra"><Minus className="h-4 w-4" /></button>
+            <span className="font-mono text-xs text-ink-muted" aria-live="polite">{font} px</span>
+            <button type="button" className={iconBtn} onClick={() => changeFont(1)} aria-label="Aumentar letra"><Plus className="h-4 w-4" /></button>
+          </div>
+        </div>
 
         {bookQuery.isLoading && <p className="mt-8 text-ink-muted">Abrindo o capítulo…</p>}
         {bookQuery.isError && (
