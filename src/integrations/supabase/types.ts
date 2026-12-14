@@ -624,6 +624,15 @@ export type Database = {
           reading_date: string
         }[]
       }
+      get_group_members: {
+        Args: { _group_id: string }
+        Returns: {
+          avatar_url: string
+          current_streak: number
+          id: string
+          name: string
+        }[]
+      }
       get_reading_stats: {
         Args: { _user_id: string }
         Returns: {

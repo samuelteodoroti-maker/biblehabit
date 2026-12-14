@@ -128,10 +128,7 @@ function GroupDetail() {
       return;
     }
     
-    const { data: profiles } = await supabase
-      .from("profiles")
-      .select("id, name, avatar_url, current_streak")
-      .in("id", ids);
+    const { data: profiles } = await supabase.rpc("get_group_members", { _group_id: groupId });
     const pmap = new Map<string, ProfileLite>();
     (profiles ?? []).forEach((p) => pmap.set(p.id, p as ProfileLite));
     setProfilesMap(pmap);

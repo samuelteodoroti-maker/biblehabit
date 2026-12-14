@@ -8,6 +8,13 @@
       "when": 1797209831722,
       "tag": "0000_remove_public_profiles_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797210068060,
+      "tag": "0001_group_members_function_private_profiles",
+      "breakpoints": true
     }
   ]
 }
