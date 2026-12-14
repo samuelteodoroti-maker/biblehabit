@@ -32,6 +32,25 @@ export type ReleaseNote = {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.7.0",
+    date: "2026-12-14",
+    title: "Novo visual: a Bíblia aberta",
+    summary:
+      "O Bible Habit ganhou um visual inspirado em uma Bíblia aberta, com capa azul-noite, página clara e corte dourado, pensado primeiro para o celular.",
+    features: [
+      "Página de leitura na tela inicial, com o versículo do dia em destaque e botões grandes para ler e marcar como lido.",
+      "Gráfico com os 66 livros da Bíblia: o dourado mostra os capítulos que você já leu. Toque em uma barra para ver o livro.",
+      "Lamparina dourada com os seus dias seguidos de leitura.",
+    ],
+    improvements: [
+      "Calendário do mês com os dias lidos marcados como marca-texto dourado.",
+      "Novas letras para o texto bíblico, os números e os menus, com tamanho mínimo de leitura.",
+      "Margens, cantos e botões padronizados, com áreas de toque maiores.",
+      "Menu com a aba ativa em cor de papel, no celular e no computador.",
+      "Tema escuro azul-noite como padrão e novo tema claro.",
+    ],
+  },
+  {
     version: "1.6.0",
     date: "2026-09-11",
     title: "Notas de atualização, apoio ao app e leitura mais simples",

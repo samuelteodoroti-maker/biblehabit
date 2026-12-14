@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { dateKey as buildDateKey, formatFullDate, formatMonthLabel, toDayNumber } from "@/lib/reading-days";
@@ -17,6 +16,8 @@ interface ReadingCalendarProps {
   loading?: boolean;
   className?: string;
   onDateClick?: (date: string) => void;
+  /** Valor exibido à direita do título do mês. */
+  aside?: ReactNode;
 }
 
 export function ReadingCalendar({
@@ -27,6 +28,7 @@ export function ReadingCalendar({
   loading = false,
   className,
   onDateClick,
+  aside,
 }: ReadingCalendarProps) {
   const [todayYear, todayMonth] = useMemo(() => {
     const [y, m] = today.split("-").map(Number);
@@ -59,96 +61,68 @@ export function ReadingCalendar({
     });
   };
 
+  const cellInfo = (index: number) => {
+    const dayNumber = index - firstWeekday + 1;
+    const isEmpty = dayNumber < 1 || dayNumber > daysInMonth;
+    const key = isEmpty ? "" : buildDateKey(view.year, view.month, dayNumber);
+    return { dayNumber, isEmpty, key, isRead: !isEmpty && readDates.has(key) };
+  };
+
   return (
-    <Card className={cn("border-border/60 bg-card/70 p-4 shadow-card backdrop-blur-sm sm:p-5", className)}>
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h2 className="font-display text-base font-semibold">Calendário</h2>
-          <p className="mt-0.5 truncate text-xs text-muted-foreground first-letter:uppercase">{monthLabel}</p>
-        </div>
+    <section className={cn("space-y-4", className)} aria-label="Calendário de leituras">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+        <h2 className="truncate font-serif text-[22px] leading-tight first-letter:uppercase" title={monthLabel}>{monthLabel.split(" de ")[0]}</h2>
         <div className="flex items-center gap-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8"
-            onClick={() => shift(-1)}
-            aria-label="Mês anterior"
-          >
-            <ChevronLeft className="h-4 w-4" />
+          {aside && <div className="mr-2 font-mono text-[13px] text-muted-foreground">{aside}</div>}
+          <Button type="button" variant="ghost" size="icon" className="h-11 w-11" onClick={() => shift(-1)} aria-label="Mês anterior">
+            <ChevronLeft className="h-5 w-5" />
           </Button>
           {!isCurrentMonth && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="h-8 px-2 text-[11px]"
-              onClick={() => setView({ year: todayYear, month: todayMonth })}
-            >
+            <Button type="button" variant="ghost" className="h-11 px-3 text-sm" onClick={() => setView({ year: todayYear, month: todayMonth })}>
               Hoje
             </Button>
           )}
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8"
-            onClick={() => shift(1)}
-            disabled={!canGoForward}
-            aria-label="Próximo mês"
-          >
-            <ChevronRight className="h-4 w-4" />
+          <Button type="button" variant="ghost" size="icon" className="h-11 w-11" onClick={() => shift(1)} disabled={!canGoForward} aria-label="Próximo mês">
+            <ChevronRight className="h-5 w-5" />
           </Button>
         </div>
       </div>
 
-      <div className="mb-3 flex items-center justify-end">
-        <span className="rounded-full border border-border/60 bg-background/50 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
-          {loading ? (
-            <Loader2 className="h-3 w-3 animate-spin" />
-          ) : (
-            `${readCount} ${readCount === 1 ? "dia lido" : "dias lidos"}`
-          )}
-        </span>
-      </div>
-
-      <div className="grid grid-cols-7 gap-1 text-center sm:gap-1.5">
+      <div className="grid grid-cols-7 gap-y-1 text-center">
         {WEEK_DAYS.map((day, i) => (
-          <div key={`${day}-${i}`} className="pb-2 text-[11px] font-semibold text-muted-foreground">
+          <div key={`${day}-${i}`} className="pb-2 font-mono text-xs text-muted-foreground">
             {day}
           </div>
         ))}
 
         {Array.from({ length: totalGridCells }).map((_, index) => {
-          const dayNumber = index - firstWeekday + 1;
-          const isEmpty = dayNumber < 1 || dayNumber > daysInMonth;
-          const key = isEmpty ? `empty-${index}` : buildDateKey(view.year, view.month, dayNumber);
-          const isRead = !isEmpty && readDates.has(key);
+          const { dayNumber, isEmpty, key, isRead } = cellInfo(index);
+          const col = index % 7;
+          const prevRead = col > 0 && cellInfo(index - 1).isRead;
+          const nextRead = col < 6 && cellInfo(index + 1).isRead;
           const isToday = !isEmpty && today === key;
           const isFuture = !isEmpty && toDayNumber(key) > todayNum;
 
           return (
             <button
-              key={key}
+              key={isEmpty ? `empty-${index}` : key}
               type="button"
               onClick={() => !isEmpty && !isFuture && onDateClick?.(key)}
               disabled={isEmpty || isFuture}
               aria-current={isToday ? "date" : undefined}
               className={cn(
-                "relative flex aspect-square items-center justify-center rounded-xl text-[12px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-[13px]",
+                "relative flex h-11 items-center justify-center font-mono text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-ring",
                 isEmpty && "invisible",
                 isRead
-                  ? "text-primary-foreground shadow-glow gradient-primary hover:brightness-110"
-                  : "border border-border/50 bg-background/40 text-foreground/80 hover:bg-background/60",
-                isFuture && !isRead && "cursor-not-allowed border-dashed opacity-40 hover:bg-background/40",
-                isToday && !isRead && "ring-2 ring-primary/70 ring-offset-2 ring-offset-background",
+                  ? cn("bg-gold font-semibold text-ink", !prevRead && "rounded-l-[4px]", !nextRead && "rounded-r-[4px]")
+                  : "rounded-[var(--radius)] text-foreground hover:bg-card",
+                isFuture && "cursor-not-allowed text-muted-foreground opacity-60 hover:bg-transparent",
+                isToday && "z-10 rounded-[var(--radius)] outline outline-2 -outline-offset-2 outline-link",
               )}
               aria-label={
                 isEmpty
                   ? undefined
-                  : `${formatFullDate(key)}${
-                      isFuture ? ", dia futuro" : isRead ? ", leitura registrada" : ", sem leitura"
-                    }${isToday ? ", hoje" : ""}`
+                  : `${formatFullDate(key)}${isFuture ? ", dia futuro" : isRead ? ", leitura registrada" : ", sem leitura"}${isToday ? ", hoje" : ""}`
               }
             >
               {isEmpty ? null : dayNumber}
@@ -157,20 +131,15 @@ export function ReadingCalendar({
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-end gap-3 text-[11px] text-muted-foreground sm:gap-4">
-        <div className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full gradient-primary" />
-          <span>Lido</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full border border-border/70 bg-background/40" />
-          <span>Pendente</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-full border border-dashed border-border/70 opacity-50" />
-          <span>Futuro</span>
-        </div>
-      </div>
-    </Card>
+      <p className="text-[13px] text-muted-foreground" aria-live="polite">
+        {loading ? (
+          <Loader2 className="h-4 w-4 animate-spin" />
+        ) : (
+          <>
+            <span className="font-mono text-gold-text">{readCount}</span> {readCount === 1 ? "dia lido" : "dias lidos"} neste mês
+          </>
+        )}
+      </p>
+    </section>
   );
 }

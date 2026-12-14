@@ -20,8 +20,10 @@
   --radius-4xl: calc(var(--radius) + 16px);
 
   --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Outfit", "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Lora", "Libre Baskerville", ui-serif, Georgia, serif;
+  --font-display: "Gentium Book Plus", ui-serif, Georgia, serif;
+  --font-serif: "Gentium Book Plus", ui-serif, Georgia, serif;
+  --font-mono: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --breakpoint-desk: 900px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -45,97 +47,101 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-biblical-gold: var(--biblical-gold);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-link: var(--link);
+  --color-track: var(--track);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper-line: var(--paper-line);
+  --color-paper-number: var(--paper-number);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 10px;
+  --radius-page: 3px;
 
-  /* Theme: Acolhedor (Ivory/Parchment) */
-  --background: oklch(0.98 0.01 80); /* Ivory/Parchment light */
-  --foreground: oklch(0.25 0.03 275); /* Deep midnight indigo for text */
+  /* Tema claro — página clara, capa azul-noite */
+  --background: #E8E5DB;
+  --foreground: #1C1B33;
+  --card: #DEDACD;
+  --card-foreground: #1C1B33;
+  --popover: #DEDACD;
+  --popover-foreground: #1C1B33;
+  --primary: #4A4EDB;
+  --primary-foreground: #FFFFFF;
+  --primary-soft: #DEDACD;
+  --secondary: #DEDACD;
+  --secondary-foreground: #1C1B33;
+  --muted: #CBC5B4;
+  --muted-foreground: #57546B;
+  --accent: #DEDACD;
+  --accent-foreground: #1C1B33;
+  --destructive: #B4322C;
+  --destructive-foreground: #FFFFFF;
+  --success: #C08D24;
+  --success-foreground: #1C1B33;
+  --warning: #C08D24;
+  --warning-foreground: #1C1B33;
+  --biblical-gold: #C08D24;
+  --gold: #C08D24;
+  --gold-text: #7C560C;
+  --link: #3D41C4;
+  --track: #CBC5B4;
+  --border: #C9C3B1;
+  --input: #C9C3B1;
+  --ring: #4A4EDB;
 
-  --card: oklch(1 0 0); /* Pure white cards */
-  --card-foreground: oklch(0.25 0.03 275);
+  /* Página da Bíblia */
+  --paper: #FCFAF3;
+  --ink: #1C1A30;
+  --ink-muted: #655F75;
+  --paper-line: #D8CDB4;
+  --paper-number: #3D41C4;
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.25 0.03 275);
-
-  --primary: oklch(0.55 0.22 275); /* Current violet */
-  --primary-foreground: oklch(0.99 0.005 275);
-  --primary-soft: oklch(0.94 0.04 275);
-
-  --secondary: oklch(0.92 0.02 80); /* Warm bone white */
-  --secondary-foreground: oklch(0.25 0.03 275);
-
-  --muted: oklch(0.94 0.02 80);
-  --muted-foreground: oklch(0.5 0.05 275);
-
-  --accent: oklch(0.96 0.03 275);
-  --accent-foreground: oklch(0.25 0.03 275);
-
-  --destructive: oklch(0.60 0.22 27);
-  --destructive-foreground: oklch(1 0 0);
-
-  --success: oklch(0.65 0.15 155);
-  --success-foreground: oklch(0.15 0.03 155);
-
-  --warning: oklch(0.85 0.12 75);
-  --warning-foreground: oklch(0.25 0.05 75);
-
-  --biblical-gold: oklch(0.78 0.13 85); /* #D6A756 style gold */
-
-  --border: oklch(0.9 0.02 80);
-  --input: oklch(0.95 0.02 80);
-  --ring: oklch(0.55 0.22 275 / 30%);
-
-  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.22 275) 0%, oklch(0.45 0.2 275) 100%);
-  --shadow-card: 0 4px 20px -4px oklch(0 0 0 / 8%);
+  --gradient-primary: linear-gradient(var(--primary), var(--primary));
+  --shadow-card: none;
+  --shadow-page: 0 1px 2px rgb(0 0 0 / 12%), 0 8px 24px -12px rgb(0 0 0 / 25%);
 }
 
 .dark {
-  /* Theme: Pure Black (Night Sky) */
-  --background: oklch(0 0 0); /* Pure Black */
-  --foreground: oklch(0.96 0.01 275);
+  --background: #12142C;
+  --foreground: #EFECE2;
+  --card: #1A1D3B;
+  --card-foreground: #EFECE2;
+  --popover: #1A1D3B;
+  --popover-foreground: #EFECE2;
+  --primary: #5C60EE;
+  --primary-foreground: #FFFFFF;
+  --primary-soft: #1A1D3B;
+  --secondary: #1A1D3B;
+  --secondary-foreground: #EFECE2;
+  --muted: #343864;
+  --muted-foreground: #A9ABC8;
+  --accent: #1A1D3B;
+  --accent-foreground: #EFECE2;
+  --destructive: #E5675F;
+  --destructive-foreground: #FFFFFF;
+  --success: #E2B552;
+  --success-foreground: #12142C;
+  --warning: #E2B552;
+  --warning-foreground: #12142C;
+  --biblical-gold: #E2B552;
+  --gold: #E2B552;
+  --gold-text: #E2B552;
+  --link: #A6A9FF;
+  --track: #343864;
+  --border: #31355F;
+  --input: #31355F;
+  --ring: #A6A9FF;
 
-  --card: oklch(0.12 0.03 275); /* Deep midnight indigo for cards */
-  --card-foreground: oklch(0.96 0.01 275);
+  --paper: #F4EEDF;
 
-  --popover: oklch(0.17 0.04 275);
-  --popover-foreground: oklch(0.96 0.01 275);
-
-  --primary: oklch(0.62 0.22 275);
-  --primary-foreground: oklch(0.99 0.005 275);
-  --primary-soft: oklch(0.22 0.06 275);
-
-  --secondary: oklch(0.22 0.05 275);
-  --secondary-foreground: oklch(0.96 0.01 275);
-
-  --muted: oklch(0.22 0.04 275);
-  --muted-foreground: oklch(0.7 0.03 275);
-
-  --accent: oklch(0.28 0.08 275);
-  --accent-foreground: oklch(0.96 0.01 275);
-
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(1 0 0);
-
-  --success: oklch(0.72 0.16 155);
-  --success-foreground: oklch(0.15 0.03 155);
-
-  --warning: oklch(0.82 0.15 75);
-  --warning-foreground: oklch(0.15 0.03 75);
-
-  --biblical-gold: oklch(0.75 0.12 85);
-
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.62 0.22 275 / 40%);
-
-  --gradient-primary: linear-gradient(135deg, oklch(0.62 0.22 275) 0%, oklch(0.55 0.18 275) 100%);
-  --shadow-card: 0 12px 40px -12px oklch(0 0 0 / 60%);
+  --shadow-page: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px -12px rgb(0 0 0 / 60%);
 }
 
 @layer base {
@@ -174,18 +180,18 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    overflow-wrap: anywhere;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
     word-break: normal;
     white-space: normal;
-    font-weight: 700;
+    font-weight: 400;
   }
 
   /* Editorial Titles */
   .font-serif-title {
     font-family: var(--font-serif);
-    letter-spacing: -0.02em;
-    font-weight: 700;
+    letter-spacing: 0;
+    font-weight: 400;
   }
 
   /* Fluid scales */
@@ -216,10 +222,8 @@
   }
   
   .small-label {
-    font-size: clamp(0.7rem, 1.3vw, 0.8rem);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 700;
+    font-size: 0.8125rem;
+    font-weight: 500;
   }
 
   ::selection {
@@ -229,8 +233,18 @@
 
   /* Smooth Transitions for interactions - Optimized with will-change and transform */
   button, a, input, select, textarea {
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: transform, opacity;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -247,6 +261,25 @@
 
 @utility shadow-card {
   box-shadow: var(--shadow-card);
+}
+
+@utility shadow-page {
+  box-shadow: var(--shadow-page);
+}
+
+/* Margem única de tela: 20 px (16 px abaixo de 350 px). */
+@utility screen-x {
+  padding-left: 20px;
+  padding-right: 20px;
+  @media (width < 350px) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Corte dourado das folhas na borda direita da Página. */
+@utility page-edge {
+  background-image: linear-gradient(to right, var(--paper) 0, var(--paper) calc(100% - 7px), var(--gold) calc(100% - 7px), var(--gold) calc(100% - 6px), var(--paper) calc(100% - 6px), var(--paper) calc(100% - 4px), var(--gold) calc(100% - 4px), var(--gold) calc(100% - 3px), var(--paper) calc(100% - 3px), var(--paper) calc(100% - 1px), var(--gold) calc(100% - 1px));
 }
 
 @utility safe-bottom {
