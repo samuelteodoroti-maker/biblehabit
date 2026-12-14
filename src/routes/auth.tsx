@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/BookUI";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -91,13 +92,8 @@ function AuthPage() {
 
         {/* Brand */}
         <div className="mb-10 flex flex-col items-center text-center">
-          <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl gradient-primary shadow-glow">
-            <BookOpen className="h-9 w-9 text-primary-foreground" strokeWidth={2.2} />
-            <Flame
-              className="absolute -bottom-1.5 -right-1.5 h-6 w-6 fill-[color:var(--flame)] text-[color:var(--flame)] drop-shadow-lg"
-            />
-          </div>
-          <h1 className="mt-6 font-display text-4xl font-bold tracking-tight">Bible Habit</h1>
+          <LogoMark className="h-20" />
+          <h1 className="mt-6 font-serif text-4xl tracking-tight">Bible Habit</h1>
           <p className="mt-3 max-w-[280px] text-sm leading-relaxed text-muted-foreground">
             Mantenha sua chama acesa. Construa o hábito de ler a Bíblia todos os dias.
           </p>

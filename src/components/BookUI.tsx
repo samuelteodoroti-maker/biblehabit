@@ -150,12 +150,24 @@ export function BookBars({ byBook, currentBookId, className }: { byBook: BookPro
   );
 }
 
+/** Logo: página com corte dourado e fita em cruz. Escuro: desenho solto; claro: ícone com fundo. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <span className={cn("inline-flex shrink-0", className)} aria-hidden="true">
+      <svg viewBox="124 100 264 312" className="hidden h-full w-auto dark:block">
+        <path d="M356 108h8v296h-8zM368 112h8v288h-8zM380 116h8v280h-8z" fill="#E2B552" />
+        <rect x="124" y="100" width="232" height="312" rx="8" fill="#F4EEDF" />
+        <path d="M208 100h64v68h52v60h-52v140l-32-28-32 28V228h-52v-60h52z" fill="#4A4EDB" />
+      </svg>
+      <img src="/favicon.svg" alt="" className="block h-full w-auto dark:hidden" />
+    </span>
+  );
+}
+
 export function BrandMark() {
   return (
     <Link to="/" className="flex min-h-11 items-center gap-3" aria-label="Bible Habit — Início">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-primary">
-        <Bookmark className="h-4 w-4 text-primary-foreground" aria-hidden="true" />
-      </span>
+      <LogoMark className="h-8" />
       <span className="font-serif text-xl leading-none text-foreground">Bible Habit</span>
     </Link>
   );

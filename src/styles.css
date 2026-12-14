@@ -323,3 +323,7 @@
 @utility text-clamp-2xl {
   font-size: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
 }
+
+/* Cores do ano litúrgico — só na fita, no anel e na lista. */
+:root { --lit-purple: #6B3FA0; --lit-white: #F4EEDF; --lit-white-stroke: #C08D24; --lit-green: #2F7A4F; --lit-red: #B3303A; }
+.dark { --lit-purple: #9A76DC; --lit-white: #F4EEDF; --lit-white-stroke: transparent; --lit-green: #4F9F72; --lit-red: #DC5F66; }

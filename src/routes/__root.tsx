@@ -137,7 +137,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", href: "/icon-192.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
@@ -202,7 +203,7 @@ function RootComponent() {
   );
 }
 
-const PUBLIC_PATHS = new Set(["/auth", "/updates", "/novidades", "/support", "/apoie", "/"]);
+const PUBLIC_PATHS = new Set(["/auth", "/updates", "/novidades", "/support", "/apoie", "/ano-liturgico", "/"]);
 const PUBLIC_DYNAMIC_PATHS = ["/updates/", "/auth/callback"];
 
 function AuthGate({ children }: { children: ReactNode }) {

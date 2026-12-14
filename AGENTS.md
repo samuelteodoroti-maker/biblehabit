@@ -19,3 +19,4 @@
 - Nunca inclua chaves, dados pessoais, detalhes exploráveis de vulnerabilidades
   ou informações internas nas notas.
 - Antes de publicar, siga `RELEASE_CHECKLIST.md`.
+- Liturgical calendar lives in `src/lib/liturgical.ts`; dates are computed from Easter/Advent, never hardcoded per year, and readings come only from the lists the owner provided (tests in src/test/liturgical.test.ts).

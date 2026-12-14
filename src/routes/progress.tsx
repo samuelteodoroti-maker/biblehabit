@@ -1,4 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { weekLabel, fromIso, todayInTz, formatPassage, readingFor } from "@/lib/liturgical";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
@@ -272,6 +273,13 @@ function ProgressPage() {
 
   return (
     <AppShell title="Jornadas" subtitle="Crie e acompanhe seus planos de leitura">
+      <Link to="/ano-liturgico" className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius)] border border-border bg-card p-5">
+        <span className="min-w-0">
+          <span className="block font-serif text-xl">Ano litúrgico</span>
+          <span className="block text-sm text-muted-foreground">{weekLabel(fromIso(todayInTz()))} · leitura de hoje: {formatPassage(readingFor(fromIso(todayInTz())))}</span>
+        </span>
+        <span aria-hidden="true" className="text-muted-foreground">›</span>
+      </Link>
       <div className="mb-8 space-y-4">
         <h2 className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           Sua evolução

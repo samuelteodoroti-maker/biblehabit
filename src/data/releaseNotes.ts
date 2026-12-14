@@ -32,6 +32,17 @@ export type ReleaseNote = {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.8.0",
+    date: "2026-12-14",
+    title: "Ano litúrgico e nova logo",
+    summary: "Nova tela do ano litúrgico, com os tempos do ano, a leitura de cada dia e a nova marca do Bible Habit.",
+    features: [
+      "Tela \"Ano litúrgico\" com anel dos tempos, a semana atual, a próxima data importante e a leitura de hoje.",
+      "Leituras definidas para cada dia do ano, do Advento ao Tempo Comum, com datas calculadas a cada ano.",
+    ],
+    improvements: ["Nova logo: uma página com corte dourado e a fita marcadora em forma de cruz."],
+  },
+  {
     version: "1.7.0",
     date: "2026-12-14",
     title: "Novo visual: a Bíblia aberta",

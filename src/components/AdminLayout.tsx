@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/BookUI";
 import { ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { 
@@ -47,10 +48,8 @@ export function AdminLayout({ children, title, actions }: AdminLayoutProps) {
       {/* Mobile Header */}
       <header className="flex h-16 items-center justify-between border-b border-white/10 bg-slate-950/80 px-4 backdrop-blur-md lg:hidden sticky top-0 z-50">
         <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center">
-            <Lock className="h-4 w-4 text-primary" />
-          </div>
-          <span className="font-serif-title text-lg font-bold">Bible Habit <span className="text-primary text-xs ml-1 uppercase tracking-tighter">Admin</span></span>
+          <LogoMark className="h-8" />
+          <span className="font-serif text-lg">Bible Habit <span className="text-primary text-xs ml-1 uppercase tracking-tighter">Admin</span></span>
         </div>
         <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
           {isSidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -65,11 +64,9 @@ export function AdminLayout({ children, title, actions }: AdminLayoutProps) {
         )}>
           <div className="flex h-full flex-col p-6">
             <div className="hidden lg:flex items-center gap-3 mb-10">
-              <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center">
-                <Lock className="h-5 w-5 text-primary" />
-              </div>
+              <LogoMark className="h-10" />
               <div className="flex flex-col">
-                <span className="font-serif-title text-xl font-bold leading-none">Bible Habit</span>
+                <span className="font-serif text-xl leading-none">Bible Habit</span>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-primary mt-1">Painel Admin</span>
               </div>
             </div>

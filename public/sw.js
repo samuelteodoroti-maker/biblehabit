@@ -5,7 +5,7 @@
  *  - NUNCA cacheia navegações, respostas de API, Supabase ou qualquer dado do usuário.
  *  - Versão no nome do cache garante que versões antigas sejam removidas na ativação.
  */
-const VERSION = "bible-habit-v3";
+const VERSION = "bible-habit-v4";
 const STATIC_CACHE = `${VERSION}-static`;
 const OFFLINE_URL = "/offline.html";
 

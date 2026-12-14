@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as AnoLiturgicoRouteImport } from './routes/ano-liturgico'
 import { Route as ApoieRouteImport } from './routes/apoie'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as GroupsRouteImport } from './routes/groups'
@@ -45,6 +46,11 @@ const IndexRoute = IndexRouteImport.update({
 const AchievementsRoute = AchievementsRouteImport.update({
   id: '/achievements',
   path: '/achievements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnoLiturgicoRoute = AnoLiturgicoRouteImport.update({
+  id: '/ano-liturgico',
+  path: '/ano-liturgico',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApoieRoute = ApoieRouteImport.update({
@@ -176,6 +182,7 @@ const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
+  '/ano-liturgico': typeof AnoLiturgicoRoute
   '/apoie': typeof ApoieRoute
   '/auth': typeof AuthRoute
   '/groups': typeof GroupsRouteWithChildren
@@ -205,6 +212,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
+  '/ano-liturgico': typeof AnoLiturgicoRoute
   '/apoie': typeof ApoieRoute
   '/auth': typeof AuthRoute
   '/history': typeof HistoryRoute
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
+  '/ano-liturgico': typeof AnoLiturgicoRoute
   '/apoie': typeof ApoieRoute
   '/auth': typeof AuthRoute
   '/groups': typeof GroupsRouteWithChildren
@@ -265,6 +274,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/achievements'
+    | '/ano-liturgico'
     | '/apoie'
     | '/auth'
     | '/groups'
@@ -294,6 +304,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/achievements'
+    | '/ano-liturgico'
     | '/apoie'
     | '/auth'
     | '/history'
@@ -322,6 +333,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/achievements'
+    | '/ano-liturgico'
     | '/apoie'
     | '/auth'
     | '/groups'
@@ -352,6 +364,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AchievementsRoute: typeof AchievementsRoute
+  AnoLiturgicoRoute: typeof AnoLiturgicoRoute
   ApoieRoute: typeof ApoieRoute
   AuthRoute: typeof AuthRoute
   GroupsRoute: typeof GroupsRouteWithChildren
@@ -389,6 +402,13 @@ declare module '@tanstack/react-router' {
       path: '/achievements'
       fullPath: '/achievements'
       preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ano-liturgico': {
+      id: '/ano-liturgico'
+      path: '/ano-liturgico'
+      fullPath: '/ano-liturgico'
+      preLoaderRoute: typeof AnoLiturgicoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apoie': {
@@ -608,6 +628,7 @@ const AdminUsersRouteWithChildren = AdminUsersRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AchievementsRoute: AchievementsRoute,
+  AnoLiturgicoRoute: AnoLiturgicoRoute,
   ApoieRoute: ApoieRoute,
   AuthRoute: AuthRoute,
   GroupsRoute: GroupsRouteWithChildren,
