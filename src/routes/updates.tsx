@@ -153,10 +153,10 @@ function UpdatesPage() {
               >
                 <div className="p-5">
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
+                    <span className="text-xs font-bold text-primary">
                       v{update.version}
                     </span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {update.published_at && format(new Date(update.published_at), "dd 'de' MMMM, yyyy", { locale: ptBR })}
                     </span>
                   </div>
@@ -168,7 +168,7 @@ function UpdatesPage() {
                   
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {update.categories?.map((cat: string) => (
-                      <Badge key={cat} variant="secondary" className="bg-primary/10 text-[9px] font-bold text-primary hover:bg-primary/20">
+                      <Badge key={cat} variant="secondary" className="bg-primary/10 text-xs font-bold text-primary hover:bg-primary/20">
                         {cat}
                       </Badge>
                     ))}

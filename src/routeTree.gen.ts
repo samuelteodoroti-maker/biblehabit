@@ -34,9 +34,11 @@ import { Route as AdminUpdatesRouteImport } from './routes/admin.updates'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as GroupsIndexRouteImport } from './routes/groups.index'
 import { Route as GroupsGroupIdRouteImport } from './routes/groups.$groupId'
+import { Route as LerIndexRouteImport } from './routes/ler.index'
 import { Route as ProfileEditRouteImport } from './routes/profile.edit'
 import { Route as UpdatesSlugRouteImport } from './routes/updates.$slug'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users.$userId'
+import { Route as LerBookIdChapterRouteImport } from './routes/ler.$bookId.$chapter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -163,6 +165,11 @@ const GroupsGroupIdRoute = GroupsGroupIdRouteImport.update({
   path: '/$groupId',
   getParentRoute: () => GroupsRoute,
 } as any)
+const LerIndexRoute = LerIndexRouteImport.update({
+  id: '/ler/',
+  path: '/ler/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileEditRoute = ProfileEditRouteImport.update({
   id: '/profile/edit',
   path: '/profile/edit',
@@ -177,6 +184,11 @@ const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
   id: '/$userId',
   path: '/$userId',
   getParentRoute: () => AdminUsersRoute,
+} as any)
+const LerBookIdChapterRoute = LerBookIdChapterRouteImport.update({
+  id: '/ler/$bookId/$chapter',
+  path: '/ler/$bookId/$chapter',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -207,7 +219,9 @@ export interface FileRoutesByFullPath {
   '/updates/$slug': typeof UpdatesSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/groups/': typeof GroupsIndexRoute
+  '/ler/': typeof LerIndexRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/ler/$bookId/$chapter': typeof LerBookIdChapterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -236,7 +250,9 @@ export interface FileRoutesByTo {
   '/updates/$slug': typeof UpdatesSlugRoute
   '/admin': typeof AdminIndexRoute
   '/groups': typeof GroupsIndexRoute
+  '/ler': typeof LerIndexRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/ler/$bookId/$chapter': typeof LerBookIdChapterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -267,7 +283,9 @@ export interface FileRoutesById {
   '/updates/$slug': typeof UpdatesSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/groups/': typeof GroupsIndexRoute
+  '/ler/': typeof LerIndexRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/ler/$bookId/$chapter': typeof LerBookIdChapterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -299,7 +317,9 @@ export interface FileRouteTypes {
     | '/updates/$slug'
     | '/admin/'
     | '/groups/'
+    | '/ler/'
     | '/admin/users/$userId'
+    | '/ler/$bookId/$chapter'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -328,7 +348,9 @@ export interface FileRouteTypes {
     | '/updates/$slug'
     | '/admin'
     | '/groups'
+    | '/ler'
     | '/admin/users/$userId'
+    | '/ler/$bookId/$chapter'
   id:
     | '__root__'
     | '/'
@@ -358,7 +380,9 @@ export interface FileRouteTypes {
     | '/updates/$slug'
     | '/admin/'
     | '/groups/'
+    | '/ler/'
     | '/admin/users/$userId'
+    | '/ler/$bookId/$chapter'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -386,6 +410,8 @@ export interface RootRouteChildren {
   AdminUsersRoute: typeof AdminUsersRouteWithChildren
   ProfileEditRoute: typeof ProfileEditRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  LerIndexRoute: typeof LerIndexRoute
+  LerBookIdChapterRoute: typeof LerBookIdChapterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -565,6 +591,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GroupsGroupIdRouteImport
       parentRoute: typeof GroupsRoute
     }
+    '/ler/': {
+      id: '/ler/'
+      path: '/ler'
+      fullPath: '/ler/'
+      preLoaderRoute: typeof LerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile/edit': {
       id: '/profile/edit'
       path: '/profile/edit'
@@ -585,6 +618,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/users/$userId'
       preLoaderRoute: typeof AdminUsersUserIdRouteImport
       parentRoute: typeof AdminUsersRoute
+    }
+    '/ler/$bookId/$chapter': {
+      id: '/ler/$bookId/$chapter'
+      path: '/ler/$bookId/$chapter'
+      fullPath: '/ler/$bookId/$chapter'
+      preLoaderRoute: typeof LerBookIdChapterRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -650,6 +690,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminUsersRoute: AdminUsersRouteWithChildren,
   ProfileEditRoute: ProfileEditRoute,
   AdminIndexRoute: AdminIndexRoute,
+  LerIndexRoute: LerIndexRoute,
+  LerBookIdChapterRoute: LerBookIdChapterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

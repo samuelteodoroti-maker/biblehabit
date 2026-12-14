@@ -267,6 +267,86 @@ export type Database = {
         }
         Relationships: []
       }
+      guided_plan_days: {
+        Row: {
+          completed_at: string
+          day_key: string
+          id: string
+          plan_id: string
+          reading_log_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string
+          day_key: string
+          id?: string
+          plan_id: string
+          reading_log_id?: string | null
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          day_key?: string
+          id?: string
+          plan_id?: string
+          reading_log_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guided_plan_days_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "guided_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guided_plan_days_reading_log_id_fkey"
+            columns: ["reading_log_id"]
+            isOneToOne: false
+            referencedRelation: "reading_logs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guided_plans: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          cycle: string
+          id: string
+          plan_key: string
+          started_at: string
+          status: string
+          total_days: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          cycle?: string
+          id?: string
+          plan_key: string
+          started_at?: string
+          status?: string
+          total_days: number
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          cycle?: string
+          id?: string
+          plan_key?: string
+          started_at?: string
+          status?: string
+          total_days?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -277,6 +357,7 @@ export type Database = {
           last_read_date: string | null
           longest_streak: number
           name: string | null
+          show_liturgical_home: boolean
           status: string | null
           suspension_reason: string | null
           timezone: string
@@ -294,6 +375,7 @@ export type Database = {
           last_read_date?: string | null
           longest_streak?: number
           name?: string | null
+          show_liturgical_home?: boolean
           status?: string | null
           suspension_reason?: string | null
           timezone?: string
@@ -310,6 +392,7 @@ export type Database = {
           last_read_date?: string | null
           longest_streak?: number
           name?: string | null
+          show_liturgical_home?: boolean
           status?: string | null
           suspension_reason?: string | null
           timezone?: string
@@ -356,6 +439,7 @@ export type Database = {
         Row: {
           chapters_count: number
           chapters_text: string | null
+          client_ref: string | null
           created_at: string
           duration_minutes: number | null
           id: string
@@ -370,6 +454,7 @@ export type Database = {
         Insert: {
           chapters_count?: number
           chapters_text?: string | null
+          client_ref?: string | null
           created_at?: string
           duration_minutes?: number | null
           id?: string
@@ -383,6 +468,7 @@ export type Database = {
         Update: {
           chapters_count?: number
           chapters_text?: string | null
+          client_ref?: string | null
           created_at?: string
           duration_minutes?: number | null
           id?: string
@@ -579,6 +665,54 @@ export type Database = {
         }
         Relationships: []
       }
+      verse_marks: {
+        Row: {
+          book_id: string
+          chapter: number
+          color: string | null
+          created_at: string
+          id: string
+          note: string | null
+          saved: boolean
+          updated_at: string
+          user_id: string
+          verse: number
+        }
+        ComputedFields: never
+        Insert: {
+          book_id: string
+          chapter: number
+          color?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          saved?: boolean
+          updated_at?: string
+          user_id: string
+          verse: number
+        }
+        Update: {
+          book_id?: string
+          chapter?: number
+          color?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          saved?: boolean
+          updated_at?: string
+          user_id?: string
+          verse?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "verse_marks_book_id_fkey"
+            columns: ["book_id"]
+            isOneToOne: false
+            referencedRelation: "bible_books"
+            referencedColumns: ["usfm"]
+          },
+        ]
+      }
     }
     Views: {
       public_profiles: {
@@ -621,6 +755,16 @@ export type Database = {
           current_streak: number
           longest_streak: number
         }[]
+      }
+      complete_guided_day: {
+        Args: {
+          p_chapters_count: number
+          p_day_key: string
+          p_passages: Json
+          p_plan_id: string
+          p_reading_date: string
+        }
+        Returns: string
       }
       get_daily_reading_summary: {
         Args: { _from: string; _to: string; _user_id: string }
@@ -698,6 +842,15 @@ export type Database = {
           p_plan_id: string
           p_reading_date: string
           p_user_id: string
+        }
+        Returns: string
+      }
+      log_reading_once: {
+        Args: {
+          p_chapters_count: number
+          p_client_ref: string
+          p_passages: Json
+          p_reading_date: string
         }
         Returns: string
       }

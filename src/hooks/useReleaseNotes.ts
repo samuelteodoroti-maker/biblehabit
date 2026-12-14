@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import {
   APP_VERSION,
   LAST_SEEN_VERSION_KEY,
   getLatestRelease,
-  hasUnseenRelease,
+  shouldAnnounceRelease,
 } from "@/data/releaseNotes";
+
+const LEGACY_KEY = "bh_last_update_seen";
 
 function readLastSeen(): string | null {
   try {
-    return window.localStorage.getItem(LAST_SEEN_VERSION_KEY);
+    return window.localStorage.getItem(LAST_SEEN_VERSION_KEY) ?? window.localStorage.getItem(LEGACY_KEY);
   } catch {
     return null;
   }
@@ -23,16 +26,29 @@ function writeLastSeen(version: string) {
 }
 
 /**
- * Controla o indicador "Novo" e a exibição única do aviso de nova versão.
- * Sem SSR: só decide após a hidratação para evitar divergências de render.
+ * Controla a faixa de nova versão, o indicador "Novo" e a janela "O que há de novo".
+ * Só anuncia para quem está logado e já usou uma versão anterior; quem chega agora
+ * fica marcado com a versão atual e não vê aviso. Decide só após a hidratação.
  */
 export function useReleaseNotes() {
   const [ready, setReady] = useState(false);
   const [unseen, setUnseen] = useState(false);
 
   useEffect(() => {
-    setUnseen(hasUnseenRelease(readLastSeen()));
-    setReady(true);
+    let active = true;
+    const decide = (signedIn: boolean) => {
+      if (!active) return;
+      const lastSeen = readLastSeen();
+      if (!lastSeen) writeLastSeen(APP_VERSION);
+      setUnseen(shouldAnnounceRelease(lastSeen, signedIn));
+      setReady(true);
+    };
+    supabase.auth.getSession().then(({ data }) => decide(Boolean(data.session)));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => decide(Boolean(s)));
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   const markSeen = useCallback(() => {
@@ -42,7 +58,7 @@ export function useReleaseNotes() {
 
   return {
     ready,
-    /** true quando a versão atual ainda não foi visualizada */
+    /** true quando há versão nova para quem está logado e já usou uma anterior */
     hasUnseen: ready && unseen,
     latest: getLatestRelease(),
     version: APP_VERSION,

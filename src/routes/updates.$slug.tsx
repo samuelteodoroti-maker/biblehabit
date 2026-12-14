@@ -117,10 +117,10 @@ function UpdateDetailPage() {
       <div className="space-y-6">
         <header>
           <div className="mb-3 flex items-center justify-between">
-            <Badge variant="outline" className="border-primary/30 text-[10px] font-bold tracking-wider text-primary">
-              VERSÃO {update.version}
+            <Badge variant="outline" className="border-primary/30 text-xs font-bold tracking-wider text-primary">
+              Versão {update.version}
             </Badge>
-            <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground font-medium">
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
               <Calendar className="h-3 w-3" />
               {update.published_at && format(new Date(update.published_at), "dd 'de' MMMM, yyyy", { locale: ptBR })}
             </div>
@@ -200,7 +200,7 @@ function UpdateDetailPage() {
                 Se encontrou algum problema ou tem sugestões para a versão {update.version}, fale conosco.
               </p>
               <a href={waUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
-                <Button size="sm" className="h-8 rounded-lg gradient-primary text-[10px] font-bold">
+                <Button size="sm" className="h-8 rounded-lg gradient-primary text-xs font-bold">
                   Contatar Suporte
                 </Button>
               </a>
@@ -217,7 +217,7 @@ function Section({ icon, title, items }: { icon: React.ReactNode; title: string;
     <div className="space-y-3">
       <div className="flex items-center gap-2">
         {icon}
-        <h2 className="text-sm font-bold uppercase tracking-widest text-foreground/80">{title}</h2>
+        <h2 className="text-sm font-bold text-foreground/80">{title}</h2>
       </div>
       <ul className="space-y-3 pl-2">
         {items.map((item, i) => (

@@ -103,7 +103,7 @@ function AdminUserDetailPage() {
                 <h2 className="text-xl font-bold text-white">{profile?.name || "Sem nome"}</h2>
                 <p className="text-sm text-slate-400 mt-1">{profile?.email}</p>
                 <Badge className={cn(
-                  "mt-4 rounded-full px-3 py-1 text-[10px] font-bold uppercase border-none",
+                  "mt-4 rounded-full px-3 py-1 text-xs font-bold border-none",
                   profile?.status === 'active' ? "bg-green-500/10 text-green-500" : "bg-red-500/10 text-red-500"
                 )}>
                   {profile?.status === 'active' ? 'Ativo' : 'Suspenso'}
@@ -111,15 +111,15 @@ function AdminUserDetailPage() {
              </div>
              <div className="p-6 space-y-4">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-500 uppercase tracking-widest font-bold">Papéis</span>
+                  <span className="text-slate-500 font-bold">Papéis</span>
                   <div className="flex gap-1">
                     {roles?.map((r: string) => (
-                      <Badge key={r} variant="outline" className="text-[9px] border-primary/20 text-primary uppercase">{r}</Badge>
+                      <Badge key={r} variant="outline" className="text-xs border-primary/20 text-primary ">{r}</Badge>
                     ))}
                   </div>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-500 uppercase tracking-widest font-bold">Membro desde</span>
+                  <span className="text-slate-500 font-bold">Membro desde</span>
                   <span className="text-slate-300">{profile?.created_at ? new Date(profile.created_at).toLocaleDateString('pt-BR') : '--'}</span>
                 </div>
              </div>
@@ -154,17 +154,17 @@ function AdminUserDetailPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-white/5 border border-white/5 p-6 rounded-3xl">
               <Flame className="h-5 w-5 text-orange-500 mb-2" />
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Sequência</p>
+              <p className="text-xs font-bold text-slate-500">Sequência</p>
               <p className="text-2xl font-display font-bold text-white">{profile?.current_streak} dias</p>
             </div>
             <div className="bg-white/5 border border-white/5 p-6 rounded-3xl">
               <BookOpen className="h-5 w-5 text-biblical-gold mb-2" />
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Capítulos</p>
+              <p className="text-xs font-bold text-slate-500">Capítulos</p>
               <p className="text-2xl font-display font-bold text-white">{profile?.total_chapters_read}</p>
             </div>
             <div className="bg-white/5 border border-white/5 p-6 rounded-3xl">
               <Calendar className="h-5 w-5 text-blue-500 mb-2" />
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Total Lidos</p>
+              <p className="text-xs font-bold text-slate-500">Total Lidos</p>
               <p className="text-2xl font-display font-bold text-white">{stats?.readingCount}</p>
             </div>
           </div>
@@ -178,7 +178,7 @@ function AdminUserDetailPage() {
                   <div key={plan.id} className="p-4 rounded-2xl bg-white/5 border border-white/5">
                     <div className="flex justify-between items-start mb-2">
                       <h4 className="font-bold text-white text-sm">{plan.title}</h4>
-                      <Badge variant="outline" className="text-[9px] border-white/10">{plan.status} / {plan.total_days} dias</Badge>
+                      <Badge variant="outline" className="text-xs border-white/10">{plan.status} / {plan.total_days} dias</Badge>
                     </div>
                     <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
                       <div className="h-full bg-primary" style={{ width: `${(plan.status / plan.total_days) * 100}%` }} />

@@ -106,21 +106,21 @@ function AchievementsPage() {
                 {unlockedCount}
                 <span className="text-sm text-muted-foreground">/{ACHIEVEMENTS.length}</span>
               </p>
-              <h3 className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              <h3 className="text-xs font-medium text-muted-foreground">
                 Emblemas
               </h3>
             </Card>
             <Card className="border-border/60 bg-card/70 p-4 text-center backdrop-blur-sm">
               <Flame className="mx-auto h-5 w-5 text-[color:var(--flame)]" aria-hidden="true" />
               <p className="mt-2 font-display text-xl font-bold">{stats.current_streak}</p>
-              <h3 className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              <h3 className="text-xs font-medium text-muted-foreground">
                 Ofensiva
               </h3>
             </Card>
             <Card className="border-border/60 bg-card/70 p-4 text-center backdrop-blur-sm">
               <CalendarDays className="mx-auto h-5 w-5 text-primary" aria-hidden="true" />
               <p className="mt-2 font-display text-xl font-bold">{stats.total_chapters_read}</p>
-              <h3 className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              <h3 className="text-xs font-medium text-muted-foreground">
                 Capítulos
               </h3>
             </Card>
@@ -145,10 +145,10 @@ function AchievementsPage() {
               <Card
                 key={a.id}
                 className={`relative overflow-hidden border-border/60 p-5 text-center backdrop-blur-sm transition-all ${
-                  isUnlocked
-                    ? "bg-card/70 shadow-card hover:-translate-y-0.5 hover:shadow-glow"
-                    : "bg-card/40 opacity-60"
-                }`}
+ isUnlocked
+ ? "bg-card/70 shadow-card hover:-translate-y-0.5 hover:shadow-glow"
+ : "bg-card/40 opacity-60"
+ }`}
                 aria-label={`${a.title}: ${a.description}. ${isUnlocked ? 'Desbloqueado' : 'Bloqueado'}`}
               >
                 {!isUnlocked && (
@@ -160,7 +160,7 @@ function AchievementsPage() {
                   <Icon className={`h-10 w-10 ${isUnlocked ? "text-primary" : "grayscale"}`} aria-hidden="true" />
                 </div>
                 <h4 className="mt-3 font-display text-sm font-semibold">{a.title}</h4>
-                <p className="mt-1 text-[11px] leading-tight text-muted-foreground">{a.description}</p>
+                <p className="mt-1 text-xs leading-tight text-muted-foreground">{a.description}</p>
               </Card>
             );
           })

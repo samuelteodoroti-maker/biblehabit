@@ -41,14 +41,14 @@ function AdminSettingsPage() {
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
                 <Label className="text-sm font-bold text-white">Modo Manutenção</Label>
-                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Bloqueia acesso público</p>
+                <p className="text-xs text-slate-500 font-bold ">Bloqueia acesso público</p>
               </div>
               <Switch disabled />
             </div>
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
                 <Label className="text-sm font-bold text-white">Logs de Depuração</Label>
-                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Aumenta verbosidade</p>
+                <p className="text-xs text-slate-500 font-bold ">Aumenta verbosidade</p>
               </div>
               <Switch defaultChecked />
             </div>

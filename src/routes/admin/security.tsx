@@ -48,7 +48,7 @@ function AdminSecurityPage() {
             <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5">
               <div>
                 <p className="text-sm font-bold text-white">Exigir MFA para Super Admins</p>
-                <p className="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Obrigatório por Política</p>
+                <p className="text-xs text-slate-500 font-bold ">Obrigatório por Política</p>
               </div>
               <div className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
             </div>
@@ -63,7 +63,7 @@ function AdminSecurityPage() {
             <div className="p-4 rounded-2xl bg-destructive/10 border border-destructive/20">
               <div className="flex items-center gap-2 text-destructive mb-2">
                 <AlertCircle className="h-4 w-4" />
-                <span className="text-xs font-bold uppercase tracking-wider">Aviso de Segurança</span>
+                <span className="text-xs font-bold ">Aviso de Segurança</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
                 As chaves do sistema são gerenciadas pelo Lovable Cloud. Nenhuma service_role deve ser exposta ao frontend.

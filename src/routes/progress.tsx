@@ -281,9 +281,9 @@ function ProgressPage() {
         </span>
         <span aria-hidden="true" className="text-muted-foreground">›</span>
       </Link>
-      <FoundationsSection />
+      <FoundationsSection userId={user?.id ?? null} today={todayInTz(profile?.timezone ?? undefined)} />
       <div className="mb-8 space-y-4">
-        <h2 className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+        <h2 className="font-sans text-xs font-bold text-muted-foreground">
           Sua evolução
         </h2>
 
@@ -310,7 +310,7 @@ function ProgressPage() {
                 </div>
                 <p className="mt-3 font-display text-2xl font-bold tracking-tight">
                   {insights.avgChapters.toFixed(1)}{" "}
-                  <span className="text-sm font-bold text-muted-foreground/50 uppercase tracking-widest">caps</span>
+                  <span className="text-sm font-bold text-muted-foreground/50 ">caps</span>
                 </p>
               </Card>
             </>
@@ -418,7 +418,7 @@ function ProgressPage() {
                       <p className="line-clamp-2 text-xs text-muted-foreground italic">
                         {p.description ?? "Jornada de leitura bíblica"}
                       </p>
-                      <div className="mt-2 text-[10px] font-bold uppercase tracking-widest text-primary">
+                      <div className="mt-2 text-xs font-bold text-primary">
                         {p.books_today ? `Hoje: ${p.books_today}` : "Meta concluída"}
                       </div>
                     </div>
@@ -427,7 +427,7 @@ function ProgressPage() {
 
                 <div className="mt-6 space-y-4">
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
                       <span>Progresso do Plano</span>
                       <span>{p.completed_days} de {p.total_days} dias</span>
                     </div>
@@ -437,7 +437,7 @@ function ProgressPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-primary/70">
+                    <div className="flex items-center justify-between text-xs font-bold text-primary/70">
                       <span>Progresso Bíblico</span>
                       <span>{biblePct.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%</span>
                     </div>
@@ -486,7 +486,7 @@ function ProgressPage() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="plan-title" className="text-xs uppercase tracking-wider text-muted-foreground">Título</Label>
+              <Label htmlFor="plan-title" className="text-xs text-muted-foreground">Título</Label>
               <Input
                 id="plan-title"
                 value={form.title}
@@ -498,7 +498,7 @@ function ProgressPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label className="text-xs uppercase tracking-wider text-muted-foreground">Início</Label>
+                <Label className="text-xs text-muted-foreground">Início</Label>
                 <Select
                   value={String(form.fromIdx)}
                   onValueChange={(v) => setForm((f) => ({ ...f, fromIdx: Number(v), toIdx: Math.max(Number(v), f.toIdx) }))}
@@ -516,7 +516,7 @@ function ProgressPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label className="text-xs uppercase tracking-wider text-muted-foreground">Fim</Label>
+                <Label className="text-xs text-muted-foreground">Fim</Label>
                 <Select
                   value={String(form.toIdx)}
                   onValueChange={(v) => setForm((f) => ({ ...f, toIdx: Number(v) }))}
@@ -537,10 +537,10 @@ function ProgressPage() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="plan-days" className="text-xs uppercase tracking-wider text-muted-foreground">
+                <Label htmlFor="plan-days" className="text-xs text-muted-foreground">
                   Duração (dias)
                 </Label>
-                <span className="text-[10px] text-primary">Sugestão: {suggestedDays} dias</span>
+                <span className="text-xs text-primary">Sugestão: {suggestedDays} dias</span>
               </div>
               <Input
                 id="plan-days"

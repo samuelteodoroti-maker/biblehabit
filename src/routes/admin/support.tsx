@@ -50,7 +50,7 @@ function AdminSupportPage() {
 
           <div className="rounded-3xl border border-white/5 bg-white/5 overflow-hidden">
             <div className="p-4 border-b border-white/5 bg-white/5">
-              <h4 className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Sessões Ativas</h4>
+              <h4 className="text-xs font-bold text-slate-500">Sessões Ativas</h4>
             </div>
             <div className="p-12 text-center text-slate-600 italic text-sm">
               Nenhuma sessão de suporte em andamento.

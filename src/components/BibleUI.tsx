@@ -52,7 +52,7 @@ export function BibleCard({
             )}
             <div className="min-w-0">
               {title && <h3 className={cn("font-serif-title text-lg font-bold tracking-tight text-foreground break-keep [text-wrap:balance]", titleClassName)}>{title}</h3>}
-              {subtitle && <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{subtitle}</p>}
+              {subtitle && <p className="text-xs font-bold text-muted-foreground">{subtitle}</p>}
             </div>
           </div>
           {action}
@@ -105,7 +105,7 @@ export function ProgressRing({ progress, size = 64, strokeWidth = 5, color = "va
           className="transition-all duration-1000 ease-out"
         />
       </svg>
-      <span className="absolute font-sans text-[10px] font-bold tracking-tighter text-foreground">
+      <span className="absolute font-sans text-xs font-bold tracking-tighter text-foreground">
         {Math.round(progress)}%
       </span>
     </div>

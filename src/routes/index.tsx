@@ -29,14 +29,15 @@ import { useAuth } from "@/hooks/useAuth";
 import { useReadingData } from "@/hooks/useReadingData";
 import { useDailyVerse, isValidDailyVerse, getVerseForDate } from "@/hooks/useDailyVerse";
 import { VERSE_TRANSLATION_LABEL } from "@/lib/bible-verses";
-import { getUpdates } from "@/lib/updates.functions";
-import { APP_VERSION } from "@/lib/app-utils";
+import { useReleaseNotes } from "@/hooks/useReleaseNotes";
+import { APP_VERSION } from "@/data/releaseNotes";
 import { BiblePage, BookBars, ChapterText, LampStreak } from "@/components/BookUI";
 import { buildYouVersionContextUrl, getCurrentAppLocale } from "@/lib/youversion-utils";
 import { BIBLE_CANON, getBookById } from "@/lib/bible-canon";
 import { toDayNumber } from "@/lib/reading-days";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { formatDateBR, formatLogPassages } from "@/lib/reading-format";
+import { colorOf, fromIso, weekLabel } from "@/lib/liturgical";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -101,34 +102,7 @@ function HomePage() {
   const [initialModalDate, setInitialModalDate] = useState(today);
   const [initialPassage, setInitialPassage] = useState<any>(null);
 
-  const [latestUpdate, setLatestUpdate] = useState<any>(null);
-  const [showNotice, setShowNotice] = useState(false);
-
-  useEffect(() => {
-    const checkUpdates = async () => {
-      try {
-        const res = await getUpdates({ data: { limit: 1 } });
-        if (res?.updates && res.updates.length > 0) {
-          const update = res.updates[0];
-          const lastSeen = localStorage.getItem("bh_last_update_seen");
-          if (lastSeen !== update.version) {
-            setLatestUpdate(update);
-            setShowNotice(true);
-          }
-        }
-      } catch (e) {
-        console.error("Update check failed", e);
-      }
-    };
-    checkUpdates();
-  }, []);
-
-  const dismissNotice = () => {
-    if (latestUpdate) {
-      localStorage.setItem("bh_last_update_seen", latestUpdate.version);
-    }
-    setShowNotice(false);
-  };
+  const { hasUnseen: showNotice, latest: latestRelease, markSeen: dismissNotice } = useReleaseNotes();
 
   const registeredToday = logDates.has(today);
   const [currentYear, currentMonth] = useMemo(() => {
@@ -204,13 +178,13 @@ function HomePage() {
 
   return (
     <AppShell>
-      {showNotice && latestUpdate && (
+      {showNotice && (
         <div className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border pb-4">
-          <Link to="/updates/$slug" params={{ slug: latestUpdate.slug }} onClick={dismissNotice} className="flex min-h-11 min-w-0 items-center gap-3">
+          <Link to="/novidades" onClick={dismissNotice} className="flex min-h-11 min-w-0 items-center gap-3">
             <Bell className="h-5 w-5 shrink-0 text-link" aria-hidden="true" />
             <span className="min-w-0">
-              <span className="block truncate text-[15px] text-foreground">{latestUpdate.title}</span>
-              <span className="block font-mono text-xs text-muted-foreground">versão {latestUpdate.version}</span>
+              <span className="block truncate text-[15px] text-foreground">{latestRelease.title}</span>
+              <span className="block font-mono text-xs text-muted-foreground">versão {latestRelease.version} · saber mais</span>
             </span>
           </Link>
           <button onClick={dismissNotice} className="flex h-11 w-11 items-center justify-center rounded-[var(--radius)] text-muted-foreground hover:text-foreground" aria-label="Fechar aviso">
@@ -230,6 +204,13 @@ function HomePage() {
             <p className="mt-1 text-[15px] text-muted-foreground">
               {registeredToday ? "Você já leu hoje. Continue firme." : streak > 0 && isLateInDay((profile as { timezone?: string | null } | null)?.timezone) ? "Faltam poucas horas para o fim do dia." : "Sua leitura de hoje está aberta."}
             </p>
+            {user && (profile?.show_liturgical_home ?? true) && (
+              <Link to="/ano-liturgico" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+                <span className="h-4 w-1.5 rounded-sm border" aria-hidden="true"
+                  style={{ background: `var(--lit-${colorOf(fromIso(today))})`, borderColor: colorOf(fromIso(today)) === "white" ? "var(--lit-white-stroke)" : "transparent" }} />
+                {weekLabel(fromIso(today))}
+              </Link>
+            )}
           </div>
           {user && <LampStreak days={streak} label className="hidden text-lg desk:inline-flex" />}
         </div>
@@ -241,9 +222,9 @@ function HomePage() {
             footer={
               <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 desk:flex">
                 <Button asChild className="h-12 rounded-[var(--radius)] px-6 text-[15px] font-semibold">
-                  <a href={youVersionUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ler ${dailyVerse.book} ${dailyVerse.chapter} na YouVersion`}>
+                  <Link to="/ler/$bookId/$chapter" params={{ bookId: dailyVerse.bookId, chapter: String(dailyVerse.chapter) }}>
                     <span className="truncate">Ler {dailyVerse.book} {dailyVerse.chapter}</span>
-                  </a>
+                  </Link>
                 </Button>
                 <Button
                   variant="outline"
@@ -269,8 +250,11 @@ function HomePage() {
               <button type="button" onClick={() => openRegister(today)} disabled={loading} className="inline-flex min-h-11 items-center font-medium text-paper-number">
                 Registrar outra leitura
               </button>
-              <a href="https://www.bible.com/pt/bible" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-paper-number">
-                Abrir a Bíblia
+              <Link to="/ler" className="inline-flex min-h-11 items-center font-medium text-paper-number">
+                Continuar a leitura
+              </Link>
+              <a href={youVersionUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ink-muted">
+                Abrir no YouVersion
               </a>
             </div>
           </BiblePage>

@@ -22,6 +22,27 @@
       "when": 1797210421548,
       "tag": "0002_protect_profile_fields_private_readings",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797213754759,
+      "tag": "0003_guided_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797213980051,
+      "tag": "0004_verse_marks",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797214015871,
+      "tag": "0005_offline_reading_sync",
+      "breakpoints": true
     }
   ]
 }

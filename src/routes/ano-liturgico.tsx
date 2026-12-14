@@ -4,6 +4,8 @@ import { AppShell } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { LogReadingModal } from "@/components/LogReadingModal";
+import { GuidedPlanPanel } from "@/components/GuidedPlanPanel";
+import { liturgicalPlan } from "@/lib/guided-plans";
 import { useReadingData } from "@/hooks/useReadingData";
 import { buildYouVersionContextUrl, getCurrentAppLocale } from "@/lib/youversion-utils";
 import {
@@ -70,7 +72,7 @@ function LiturgicalPage() {
 
   return (
     <AppShell>
-      <div className="screen-x mx-auto max-w-3xl space-y-8 pb-10 pt-4">
+      <div className="mx-auto max-w-3xl space-y-8 pb-10 pt-4">
         <header>
           <h1 className="font-serif text-[28px] leading-tight">Ano litúrgico</h1>
           <p className="mt-1 text-sm text-muted-foreground">{fmt(segs[0].start, { day: "numeric", month: "long", year: "numeric" })} a {fmt(segs[segs.length - 1].end, { day: "numeric", month: "long", year: "numeric" })}</p>
@@ -87,12 +89,26 @@ function LiturgicalPage() {
         </section>
 
         <section className="space-y-3 rounded-[var(--radius)] border border-border bg-card p-5">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">Leitura de hoje · {SEASON_INFO[current.season].name}</p>
+          <p className="text-xs text-muted-foreground">Leitura de hoje · {SEASON_INFO[current.season].name}</p>
           <p className="font-serif text-2xl">{formatPassage(reading)}</p>
           <div className="flex flex-wrap gap-3">
-            <Button asChild><a href={yvUrl} target="_blank" rel="noopener noreferrer">Abrir a leitura</a></Button>
+            <Button asChild><Link to="/ler/$bookId/$chapter" params={{ bookId: reading.bookId, chapter: String(reading.chapter) }}>Abrir a leitura</Link></Button>
             {user ? <Button variant="outline" onClick={() => setLogOpen(true)}>Registrar como lido</Button>
               : <Button variant="outline" asChild><Link to="/auth">Entre para registrar</Link></Button>}
+          </div>
+          <a href={yvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">Abrir no YouVersion</a>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="font-serif text-[22px]">Seguir o ano litúrgico</h2>
+          <p className="text-sm text-muted-foreground">Comece um tempo ou o ano inteiro. Cada leitura marcada entra no seu registro e conta na ofensiva.</p>
+          <div className="space-y-3 border-t border-border pt-4">
+            <h3 className="font-medium">{SEASON_INFO[current.season].name} {ly}</h3>
+            <GuidedPlanPanel def={liturgicalPlan(ly, current.season)} userId={user?.id} today={today} />
+          </div>
+          <div className="space-y-3 border-t border-border pt-4">
+            <h3 className="font-medium">Ano completo {ly}–{ly + 1}</h3>
+            <GuidedPlanPanel def={liturgicalPlan(ly, "year")} userId={user?.id} today={today} />
           </div>
         </section>
 
@@ -130,6 +146,7 @@ function LiturgicalPage() {
                 <DialogDescription>{fmt(open.start, { day: "numeric", month: "long", year: "numeric" })} a {fmt(open.end, { day: "numeric", month: "long", year: "numeric" })}</DialogDescription>
               </DialogHeader>
               <p className="text-sm">{SEASON_INFO[open.season].description}</p>
+              <GuidedPlanPanel def={liturgicalPlan(ly, open.season)} userId={user?.id} today={today} />
               <ol className="space-y-1 text-sm">
                 {Array.from({ length: open.end - open.start + 1 }, (_, i) => open.start + i).map((d) => (
                   <li key={d} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-2">

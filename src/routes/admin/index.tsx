@@ -54,7 +54,7 @@ function AdminDashboard() {
         <Icon className="h-16 w-16" />
       </div>
       <div className="relative z-10">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1">{title}</p>
+        <p className="text-xs font-bold text-slate-500 mb-1">{title}</p>
         <div className="flex items-baseline gap-2">
           {isLoading ? (
             <Skeleton className="h-9 w-16" />
@@ -72,7 +72,7 @@ function AdminDashboard() {
       actions={
         <div className="flex items-center gap-2">
           <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-green-500/80">Sistema Estável</span>
+          <span className="text-xs font-bold text-green-500/80">Sistema Estável</span>
         </div>
       }
     >
@@ -108,15 +108,15 @@ function AdminDashboard() {
           <div className="space-y-4">
             <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
               <span className="text-sm text-slate-400">Banco de Dados</span>
-              <span className="text-[10px] font-bold uppercase text-green-500 bg-green-500/10 px-2 py-1 rounded-md">Online</span>
+              <span className="text-xs font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded-md">Online</span>
             </div>
             <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
               <span className="text-sm text-slate-400">Serviços de Autenticação</span>
-              <span className="text-[10px] font-bold uppercase text-green-500 bg-green-500/10 px-2 py-1 rounded-md">Online</span>
+              <span className="text-xs font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded-md">Online</span>
             </div>
             <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
               <span className="text-sm text-slate-400">API Gateway</span>
-              <span className="text-[10px] font-bold uppercase text-green-500 bg-green-500/10 px-2 py-1 rounded-md">Online</span>
+              <span className="text-xs font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded-md">Online</span>
             </div>
           </div>
         </BibleCard>

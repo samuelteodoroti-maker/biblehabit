@@ -217,3 +217,12 @@ export function hasUnseenRelease(lastSeenVersion: string | null | undefined): bo
   if (!/^\d+(\.\d+)*$/.test(lastSeenVersion.trim())) return true;
   return compareVersions(APP_VERSION, lastSeenVersion) > 0;
 }
+
+/**
+ * A faixa do topo e a janela "O que há de novo" só aparecem para quem está
+ * logado e já usou uma versão anterior (há uma versão vista salva e ela é mais antiga).
+ */
+export function shouldAnnounceRelease(lastSeenVersion: string | null | undefined, signedIn: boolean): boolean {
+  if (!signedIn || !lastSeenVersion) return false;
+  return hasUnseenRelease(lastSeenVersion);
+}

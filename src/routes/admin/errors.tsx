@@ -57,16 +57,16 @@ function AdminErrorsPage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <Badge variant="outline" className="text-[10px] uppercase font-bold">
+                        <Badge variant="outline" className="text-xs font-bold">
                           {error.action || "Log"}
                         </Badge>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {format(new Date(error.created_at), "dd MMM HH:mm", { locale: ptBR })}
                         </span>
                       </div>
                       <p className="text-sm font-medium">{error.details || "Sem detalhes"}</p>
                       {error.metadata && (
-                        <pre className="mt-2 text-[10px] bg-black/20 p-2 rounded overflow-x-auto">
+                        <pre className="mt-2 text-xs bg-black/20 p-2 rounded overflow-x-auto">
                           {JSON.stringify(error.metadata, null, 2)}
                         </pre>
                       )}

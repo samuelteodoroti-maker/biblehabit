@@ -52,3 +52,19 @@ describe("releaseNotes", () => {
     expect(hasUnseenRelease("99.0.0")).toBe(false);
   });
 });
+
+describe("shouldAnnounceRelease", () => {
+  it("não anuncia para visitante sem login", async () => {
+    const { shouldAnnounceRelease } = await import("./releaseNotes");
+    expect(shouldAnnounceRelease("1.0.0", false)).toBe(false);
+  });
+  it("não anuncia para quem nunca usou uma versão anterior", async () => {
+    const { shouldAnnounceRelease } = await import("./releaseNotes");
+    expect(shouldAnnounceRelease(null, true)).toBe(false);
+  });
+  it("anuncia para quem está logado e usou uma versão anterior", async () => {
+    const { shouldAnnounceRelease } = await import("./releaseNotes");
+    expect(shouldAnnounceRelease("1.5.0", true)).toBe(true);
+    expect(shouldAnnounceRelease(APP_VERSION, true)).toBe(false);
+  });
+});

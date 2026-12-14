@@ -46,7 +46,7 @@ function AdminAccessPage() {
         <div className="lg:col-span-2 space-y-6">
           <div className="rounded-3xl border border-white/5 bg-white/5 overflow-hidden">
             <div className="p-6 border-b border-white/5 bg-white/5 flex items-center justify-between">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400">Eventos Recentes</h3>
+              <h3 className="text-sm font-bold text-slate-400">Eventos Recentes</h3>
               <Activity className="h-4 w-4 text-primary" />
             </div>
             <div className="p-12 text-center text-slate-500 italic text-sm">
@@ -59,11 +59,11 @@ function AdminAccessPage() {
           <BibleCard title="Segurança de Sessão" icon={ShieldAlert}>
             <div className="space-y-4">
               <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                <p className="text-[10px] font-bold text-slate-500 uppercase mb-1">Retenção de Logs</p>
+                <p className="text-xs font-bold text-slate-500 mb-1">Retenção de Logs</p>
                 <p className="text-sm font-medium text-white">30 Dias (Padrão)</p>
               </div>
               <div className="p-3 rounded-xl bg-white/5 border border-white/5">
-                <p className="text-[10px] font-bold text-slate-500 uppercase mb-1">Mascaramento de IP</p>
+                <p className="text-xs font-bold text-slate-500 mb-1">Mascaramento de IP</p>
                 <p className="text-sm font-medium text-green-500">Ativado</p>
               </div>
             </div>

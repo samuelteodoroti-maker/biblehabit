@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { WhatsNewModal } from "@/components/WhatsNewModal";
+import { OfflineSync } from "@/components/OfflineSync";
 
 
 import appCss from "../styles.css?url";
@@ -23,7 +24,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="text-xs font-semibold text-muted-foreground">
           404
         </p>
         <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground">
@@ -200,6 +201,7 @@ function RootComponent() {
       <AuthGate>
         <Outlet />
         <WhatsNewModal />
+        <OfflineSync />
       </AuthGate>
       <Toaster position="top-center" richColors closeButton />
     </QueryClientProvider>
@@ -207,7 +209,7 @@ function RootComponent() {
 }
 
 const PUBLIC_PATHS = new Set(["/auth", "/updates", "/novidades", "/support", "/apoie", "/ano-liturgico", "/"]);
-const PUBLIC_DYNAMIC_PATHS = ["/updates/", "/auth/callback"];
+const PUBLIC_DYNAMIC_PATHS = ["/updates/", "/auth/callback", "/ler"];
 
 function AuthGate({ children }: { children: ReactNode }) {
   const { session, loading } = useAuth();

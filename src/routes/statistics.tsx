@@ -142,58 +142,58 @@ function StatisticsPage() {
           {/* Overview Cards */}
           <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
             <Card className="border-border/60 bg-card/60 p-4 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <Flame className="h-3.5 w-3.5 text-orange-500" />
                 Ofensiva
               </div>
               <p className="mt-2 font-display text-2xl font-bold">{stats.current_streak}</p>
-              <p className="text-[10px] text-muted-foreground">Recorde: {stats.longest_streak}</p>
+              <p className="text-xs text-muted-foreground">Recorde: {stats.longest_streak}</p>
             </Card>
             <Card className="border-border/60 bg-card/60 p-4 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                 Progresso Bíblico
               </div>
               <p className="mt-2 font-display text-2xl font-bold">{formatPercent(coverage?.percentage || 0)}</p>
-              <p className="text-[10px] text-muted-foreground">{formatNumber(coverage?.totalUnique || 0)} de {formatNumber(31102)} versículos</p>
+              <p className="text-xs text-muted-foreground">{formatNumber(coverage?.totalUnique || 0)} de {formatNumber(31102)} versículos</p>
             </Card>
           </div>
 
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Card className="border-border/60 bg-card/60 p-4 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <CalendarCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 Dias com leitura
               </div>
               <p className="mt-2 font-display text-2xl font-bold">{formatNumber(stats.total_read_days)}</p>
             </Card>
             <Card className="border-border/60 bg-card/60 p-4 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <Flame className="h-3.5 w-3.5 text-orange-500" aria-hidden="true" />
                 Maior sequência
               </div>
               <p className="mt-2 font-display text-2xl font-bold">{formatNumber(stats.longest_streak)}</p>
             </Card>
             <Card className="border-border/60 bg-card/60 p-4 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <BookOpen className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 Capítulos registrados
               </div>
               <p className="mt-2 font-display text-2xl font-bold">{formatNumber(totalChaptersLogged)}</p>
             </Card>
             <Card className="border-border/60 bg-card/60 p-4 backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                 <Library className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 Livros diferentes
               </div>
               <p className="mt-2 font-display text-2xl font-bold">{formatNumber(distinctBooks)}</p>
-              <p className="text-[10px] text-muted-foreground">de 66 livros</p>
+              <p className="text-xs text-muted-foreground">de 66 livros</p>
             </Card>
           </div>
 
           <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
             <Card className="border-border/60 bg-card/60 p-4 backdrop-blur-sm">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="text-xs font-medium text-muted-foreground">
                 Antigo Testamento
               </div>
               <p className="mt-1 font-display text-lg font-bold">{formatPercent(coverage?.byTestament["AT"]?.percent || 0)}</p>
@@ -202,7 +202,7 @@ function StatisticsPage() {
               </div>
             </Card>
             <Card className="border-border/60 bg-card/60 p-4 backdrop-blur-sm">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <div className="text-xs font-medium text-muted-foreground">
                 Novo Testamento
               </div>
               <p className="mt-1 font-display text-lg font-bold">{formatPercent(coverage?.byTestament["NT"]?.percent || 0)}</p>
@@ -221,7 +221,7 @@ function StatisticsPage() {
 
             <TabsContent value="overview" className="mt-4 space-y-4">
               <Card className="border-border/60 bg-card/70 p-5 backdrop-blur-sm">
-                <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Progresso Mensal</h3>
+                <h3 className="mb-4 text-xs font-semibold text-muted-foreground">Progresso Mensal</h3>
                 <div className="h-64 w-full md:h-80 lg:h-96">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
@@ -251,12 +251,12 @@ function StatisticsPage() {
               </Card>
 
               <Card className="border-border/60 bg-card/70 p-5 backdrop-blur-sm">
-                <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Progresso por Divisão</h3>
+                <h3 className="mb-4 text-xs font-semibold text-muted-foreground">Progresso por Divisão</h3>
                 <Accordion type="single" collapsible className="space-y-4">
                   {divisionStats.map((div) => (
                     <AccordionItem key={div.label} value={div.label} className="border-none">
                       <div className="space-y-1.5">
-                        <div className="flex justify-between text-[11px] font-medium">
+                        <div className="flex justify-between text-xs font-medium">
                           <span className="text-muted-foreground">{div.label}</span>
                           <span>{formatPercent(div.percent)}</span>
                         </div>
@@ -266,7 +266,7 @@ function StatisticsPage() {
                           </div>
                           <AccordionTrigger className="py-0 hover:no-underline" />
                         </div>
-                        <div className="flex justify-between text-[9px] text-muted-foreground/60">
+                        <div className="flex justify-between text-xs text-muted-foreground/60">
                           <span>{formatNumber(div.unique)} de {formatNumber(div.total)} versículos</span>
                           <span>{div.booksCompleted} de {div.totalBooks} livros</span>
                         </div>
@@ -274,14 +274,14 @@ function StatisticsPage() {
                       <AccordionContent className="mt-3 space-y-3 pl-2 border-l border-border/20">
                         {div.books.map(book => (
                           <div key={book.id} className="space-y-1">
-                            <div className="flex justify-between text-[10px] font-medium">
+                            <div className="flex justify-between text-xs font-medium">
                               <span className="text-foreground/80">{book.name}</span>
                               <span className="text-muted-foreground">{formatPercent(book.percent)}</span>
                             </div>
                             <div className="h-1 w-full overflow-hidden rounded-full bg-secondary/20">
                               <div className={cn("h-full opacity-50", div.color)} style={{ width: `${book.percent}%` }} />
                             </div>
-                            <div className="flex justify-between text-[8px] text-muted-foreground/50">
+                            <div className="flex justify-between text-xs text-muted-foreground/50">
                               <span>{formatNumber(book.unique)} / {formatNumber(book.total)} versículos</span>
                               <span>{book.chaptersCompleted} / {book.totalChapters} caps</span>
                             </div>
@@ -308,17 +308,17 @@ function StatisticsPage() {
                         <h4 className="font-display text-sm font-bold leading-snug">
                           {formatLogLine(log)}
                         </h4>
-                        <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
                           <BookOpen className="h-3 w-3" aria-hidden="true" />
                           {log.chapters_count} {log.chapters_count === 1 ? 'capítulo' : 'capítulos'}
                         </div>
                       </div>
-                      <div className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
+                      <div className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
                         +{log.chapters_count}
                       </div>
                     </div>
                     {log.notes && (
-                      <div className="mt-3 border-t border-border/20 pt-2 text-[11px] italic text-muted-foreground">
+                      <div className="mt-3 border-t border-border/20 pt-2 text-xs italic text-muted-foreground">
                         "{log.notes}"
                       </div>
                     )}

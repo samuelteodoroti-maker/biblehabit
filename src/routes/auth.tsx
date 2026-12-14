@@ -154,7 +154,7 @@ function AuthPage() {
           </Button>
         </form>
 
-        <div className="my-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+        <div className="my-5 flex items-center gap-3 text-xs font-medium text-muted-foreground">
           <span className="h-px flex-1 bg-border/70" />
           ou continue com
           <span className="h-px flex-1 bg-border/70" />

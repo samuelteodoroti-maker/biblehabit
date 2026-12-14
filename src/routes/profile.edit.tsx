@@ -242,7 +242,7 @@ function EditProfilePage() {
                 onChange={handleFileChange} 
               />
               
-              <p className="text-center text-[10px] text-muted-foreground uppercase tracking-wider">
+              <p className="text-center text-xs text-muted-foreground ">
                 JPG, PNG ou WebP. Máx 5MB. Recomendado 512x512.
               </p>
             </div>
@@ -251,7 +251,7 @@ function EditProfilePage() {
           {/* Form Section */}
           <Card className="space-y-6 border-border/60 bg-card/70 p-6 backdrop-blur-sm">
             <div className="space-y-2">
-              <Label htmlFor="display-name" className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              <Label htmlFor="display-name" className="text-xs font-bold text-muted-foreground">
                 Nome de exibição
               </Label>
               <div className="relative">
@@ -264,25 +264,25 @@ function EditProfilePage() {
                   placeholder="Seu nome"
                 />
                 <span className={cn(
-                  "absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold tabular-nums transition-colors",
+                  "absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold tabular-nums transition-colors",
                   name.length > 55 ? "text-orange-500" : "text-muted-foreground/50"
                 )}>
                   {name.length}/60
                 </span>
               </div>
-              <p className="text-[10px] text-muted-foreground italic">
+              <p className="text-xs text-muted-foreground italic">
                 Como você será visto em grupos e rankings.
               </p>
             </div>
 
             <div className="space-y-2 opacity-80">
-              <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              <Label className="text-xs font-bold text-muted-foreground">
                 E-mail da conta
               </Label>
               <Input value={user?.email || ""} disabled className="h-12 rounded-2xl border-border/40 bg-muted/20" />
               <div className="flex items-start gap-2 rounded-xl bg-primary/5 p-3 text-primary">
                 <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                <p className="text-[10px] leading-relaxed">
+                <p className="text-xs leading-relaxed">
                   O e-mail está vinculado à sua forma de acesso e não pode ser alterado aqui.
                 </p>
               </div>

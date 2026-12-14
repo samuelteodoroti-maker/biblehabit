@@ -49,7 +49,7 @@ export function AdminLayout({ children, title, actions }: AdminLayoutProps) {
       <header className="flex h-16 items-center justify-between border-b border-white/10 bg-slate-950/80 px-4 backdrop-blur-md lg:hidden sticky top-0 z-50">
         <div className="flex items-center gap-2">
           <LogoMark className="h-8" />
-          <span className="font-serif text-lg">Bible Habit <span className="text-primary text-xs ml-1 uppercase tracking-tighter">Admin</span></span>
+          <span className="font-serif text-lg">Bible Habit <span className="text-primary text-xs ml-1 ">Admin</span></span>
         </div>
         <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
           {isSidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -67,7 +67,7 @@ export function AdminLayout({ children, title, actions }: AdminLayoutProps) {
               <LogoMark className="h-10" />
               <div className="flex flex-col">
                 <span className="font-serif text-xl leading-none">Bible Habit</span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-primary mt-1">Painel Admin</span>
+                <span className="text-xs font-bold text-primary mt-1">Painel Admin</span>
               </div>
             </div>
 
@@ -100,7 +100,7 @@ export function AdminLayout({ children, title, actions }: AdminLayoutProps) {
                 </div>
                 <div className="flex flex-col overflow-hidden">
                   <span className="text-xs font-bold text-slate-200 truncate">{user?.email}</span>
-                  <span className="text-[9px] font-bold uppercase tracking-tighter text-primary/80">{role}</span>
+                  <span className="text-xs font-bold text-primary/80">{role}</span>
                 </div>
               </div>
               <Link to="/">
@@ -119,7 +119,7 @@ export function AdminLayout({ children, title, actions }: AdminLayoutProps) {
             <div className="mb-10">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-2">
                     <ShieldAlert className="h-3 w-3 text-primary" />
                     <span>Acesso Seguro Restrito</span>
                   </div>

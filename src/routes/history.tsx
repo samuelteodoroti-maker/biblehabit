@@ -60,12 +60,12 @@ function HistoryPage() {
                   <h4 className="font-display text-sm font-bold leading-snug">
                     {formatLogLine(log)}
                   </h4>
-                  <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                  <div className="flex items-center gap-1 text-xs text-muted-foreground">
                     <BookOpen className="h-3 w-3" aria-hidden="true" />
                     {log.chapters_count} {log.chapters_count === 1 ? "capítulo" : "capítulos"}
                   </div>
                   {log.notes && (
-                    <p className="pt-1 text-[11px] italic text-muted-foreground">"{log.notes}"</p>
+                    <p className="pt-1 text-xs italic text-muted-foreground">"{log.notes}"</p>
                   )}
                 </div>
                 <Button

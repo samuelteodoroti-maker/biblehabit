@@ -106,7 +106,7 @@ function ReleaseNotesPage() {
                     if (!items || items.length === 0) return null;
                     return (
                       <section key={key} aria-label={`${label} — versão ${release.version}`}>
-                        <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                        <h3 className="flex items-center gap-2 text-xs font-bold text-primary">
                           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                           {label}
                         </h3>

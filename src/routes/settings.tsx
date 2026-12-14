@@ -34,7 +34,7 @@ export const Route = createFileRoute("/settings")({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-6">
-      <h2 className="mb-2.5 px-1 text-[11px] font-semibold tracking-[0.15em] text-muted-foreground">
+      <h2 className="mb-2.5 px-1 text-xs font-semibold tracking-[0.15em] text-muted-foreground">
         {title.charAt(0).toUpperCase() + title.slice(1).toLowerCase()}
       </h2>
       <Card className="divide-y divide-border/60 border-border/60 bg-card/70 backdrop-blur-sm">
@@ -268,6 +268,34 @@ function SettingsPage() {
         )}
       </Section>
 
+      <Section title="Ano litúrgico">
+        <div className="flex items-center justify-between gap-4 p-4">
+          <div className="min-w-0">
+            <Label htmlFor="liturgical-home" className="block cursor-pointer text-sm font-semibold">Mostrar o ano litúrgico na tela inicial</Label>
+            <p id="liturgical-home-desc" className="text-xs text-muted-foreground">A semana e a cor do tempo aparecem no topo do Início</p>
+          </div>
+          <Switch
+            id="liturgical-home"
+            checked={profile?.show_liturgical_home ?? true}
+            disabled={!user}
+            aria-describedby="liturgical-home-desc"
+            onCheckedChange={async (v) => {
+              if (!user) return;
+              const { error } = await supabase.from("profiles").update({ show_liturgical_home: v }).eq("id", user.id);
+              if (error) return toast.error("Não foi possível salvar agora.");
+              refresh();
+            }}
+          />
+        </div>
+      </Section>
+
+      <Section title="Texto bíblico">
+        <div className="space-y-2 p-4">
+          <p className="text-sm text-foreground">Bíblia Almeida, edição de 1911, em domínio público, com ortografia atualizada pelo projeto biblialivre.app.br</p>
+          <Link to="/ler" className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">Abrir o leitor</Link>
+        </div>
+      </Section>
+
       <Section title="Informações">
         <Link to="/novidades" className="flex items-center justify-between p-4 transition-colors hover:bg-accent/50">
           <div className="flex items-center gap-3">
@@ -278,7 +306,7 @@ function SettingsPage() {
               <p className="flex items-center gap-2 text-sm font-semibold">
                 Novidades e atualizações
                 {hasUnseenRelease && (
-                  <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground">
+                  <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
                     Novo
                   </span>
                 )}

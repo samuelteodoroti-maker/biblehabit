@@ -23,7 +23,7 @@ export function WhatsNewModal() {
         <DialogHeader>
           <div className="mb-1 flex items-center gap-2 text-primary">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-widest">
+            <span className="text-xs font-bold ">
               Versão {latest.version}
             </span>
           </div>

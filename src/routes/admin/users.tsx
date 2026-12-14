@@ -91,10 +91,10 @@ function AdminUsersPage() {
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-white/5 bg-white/5">
-                <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Usuário</th>
-                <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Status</th>
-                <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Leituras</th>
-                <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Último Acesso</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500">Usuário</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500">Status</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500">Leituras</th>
+                <th className="px-6 py-4 text-xs font-bold text-slate-500">Último Acesso</th>
                 <th className="px-6 py-4 text-right"></th>
               </tr>
             </thead>
@@ -126,7 +126,7 @@ function AdminUsersPage() {
                   </td>
                   <td className="px-6 py-4">
                     <Badge className={cn(
-                      "rounded-md px-2 py-0.5 text-[10px] font-bold uppercase border-none",
+                      "rounded-md px-2 py-0.5 text-xs font-bold border-none",
                       user.status === 'active' ? "bg-green-500/10 text-green-500" : "bg-red-500/10 text-red-500"
                     )}>
                       {user.status === 'active' ? 'Ativo' : 'Suspenso'}
@@ -135,7 +135,7 @@ function AdminUsersPage() {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold text-slate-300">{user.total_chapters_read}</span>
-                      <span className="text-[10px] font-bold text-slate-600 uppercase">Cap</span>
+                      <span className="text-xs font-bold text-slate-600 ">Cap</span>
                     </div>
                   </td>
                   <td className="px-6 py-4">

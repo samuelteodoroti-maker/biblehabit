@@ -6,7 +6,7 @@ const tabs = [
   { to: "/", label: "Início", icon: Home },
   { to: "/progress", label: "Planos", icon: Bookmark },
   { to: "/statistics", label: "Progresso", icon: ChartNoAxesColumnIncreasing },
-  { to: "/groups", label: "Comunidade", icon: Users },
+  { to: "/groups", label: "Grupos", icon: Users },
   { to: "/settings", label: "Mais", icon: Menu },
 ] as const;
 

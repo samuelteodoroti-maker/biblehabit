@@ -102,12 +102,12 @@ function AdminUpdatesPage() {
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-bold text-primary">v{update.version}</span>
+                      <span className="text-xs font-bold text-primary">v{update.version}</span>
                       <Badge 
                         variant="secondary" 
-                        className={`text-[8px] h-4 font-bold uppercase ${
-                          update.status === 'published' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
-                        }`}
+                        className={`text-xs h-4 font-bold ${
+ update.status === 'published' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
+ }`}
                       >
                         {update.status === 'published' ? 'Publicado' : 'Rascunho'}
                       </Badge>
@@ -148,7 +148,7 @@ function AdminUpdatesPage() {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-5 w-5 text-primary" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-primary">Publicadas</p>
+                  <p className="text-xs font-bold text-primary">Publicadas</p>
                   <p className="text-2xl font-bold">{updates.filter(u => u.status === 'published').length}</p>
                 </div>
               </div>
@@ -157,7 +157,7 @@ function AdminUpdatesPage() {
               <div className="flex items-center gap-3">
                 <Clock className="h-5 w-5 text-muted-foreground" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Rascunhos</p>
+                  <p className="text-xs font-bold text-muted-foreground">Rascunhos</p>
                   <p className="text-2xl font-bold">{updates.filter(u => u.status !== 'published').length}</p>
                 </div>
               </div>

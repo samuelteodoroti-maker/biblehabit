@@ -11,6 +11,8 @@ export type Profile = {
   last_read_date: string | null;
   status: 'active' | 'suspended';
   youversion_link: string | null;
+  timezone?: string | null;
+  show_liturgical_home?: boolean;
 };
 
 
@@ -68,7 +70,7 @@ export function useReadingData() {
       const [profileRes, logsRes, plansRes, statsRes] = await Promise.all([
         supabase
           .from("profiles")
-          .select("name, avatar_url, current_streak, longest_streak, total_chapters_read, last_read_date, status, youversion_link, timezone")
+          .select("name, avatar_url, current_streak, longest_streak, total_chapters_read, last_read_date, status, youversion_link, timezone, show_liturgical_home")
           .eq("id", user.id)
           .maybeSingle(),
         supabase

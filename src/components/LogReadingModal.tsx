@@ -200,7 +200,7 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
         <div className="space-y-6 px-6 pb-8 pt-2">
           {/* Data da leitura */}
           <div className="space-y-1.5" role="group" aria-label="Informações da sessão">
-            <Label htmlFor="reading-date" className="text-[10px] uppercase tracking-wider text-muted-foreground">Data</Label>
+            <Label htmlFor="reading-date" className="text-xs text-muted-foreground">Data</Label>
             <div className="relative">
               <Input
                 id="reading-date"
@@ -216,7 +216,7 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
 
           {/* Plan Selection */}
           <div className="space-y-1.5">
-            <Label className="text-[10px] uppercase tracking-wider text-muted-foreground">Plano de Leitura</Label>
+            <Label className="text-xs text-muted-foreground">Plano de Leitura</Label>
             <Select value={planId} onValueChange={setPlanId}>
               <SelectTrigger className="h-11 rounded-xl bg-background/40">
                 <SelectValue placeholder="Selecione um plano" />
@@ -233,12 +233,12 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
           {/* Passages */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <Label className="text-[10px] uppercase tracking-wider text-muted-foreground">Passagens Lidas</Label>
+              <Label className="text-xs text-muted-foreground">Passagens Lidas</Label>
               <Button 
                 variant="ghost" 
                 size="sm" 
                 onClick={addPassage}
-                className="h-7 gap-1 text-[10px] font-semibold text-primary"
+                className="h-7 gap-1 text-xs font-semibold text-primary"
               >
                 <Plus className="h-3.5 w-3.5" /> Adicionar
               </Button>
@@ -284,7 +284,7 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
                           </SelectTrigger>
                           <SelectContent className="max-h-[300px]">
                             <SelectGroup>
-                              <SelectLabel className="text-[10px] uppercase tracking-widest">Antigo Testamento</SelectLabel>
+                              <SelectLabel className="text-xs ">Antigo Testamento</SelectLabel>
                               {bibleBooks
                                 .filter(b => b.testament === "Antigo Testamento")
                                 .map((b) => (
@@ -292,7 +292,7 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
                                 ))}
                             </SelectGroup>
                             <SelectGroup>
-                              <SelectLabel className="text-[10px] uppercase tracking-widest">Novo Testamento</SelectLabel>
+                              <SelectLabel className="text-xs ">Novo Testamento</SelectLabel>
                               {bibleBooks
                                 .filter(b => b.testament === "Novo Testamento")
                                 .map((b) => (
@@ -305,8 +305,8 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
 
                       <div className="col-span-12 space-y-3">
                         <div className="flex items-center gap-2">
-                          <Label className="flex-1 text-[9px] text-muted-foreground uppercase">Capítulo</Label>
-                          <Label className="w-20 text-[9px] text-muted-foreground uppercase">Versículos</Label>
+                          <Label className="flex-1 text-xs text-muted-foreground ">Capítulo</Label>
+                          <Label className="w-20 text-xs text-muted-foreground ">Versículos</Label>
                         </div>
                         
                         <div className="flex items-center gap-2">
@@ -335,7 +335,7 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
                               max={maxVerses}
                               value={p.startVerse}
                               onChange={(e) => updatePassage(p.id, { startVerse: Number(e.target.value) })}
-                              className="h-9 w-11 rounded-lg bg-background/60 text-center text-[10px]"
+                              className="h-9 w-11 rounded-lg bg-background/60 text-center text-xs"
                               placeholder="Início"
                             />
                             <span className="text-muted-foreground/40">-</span>
@@ -345,7 +345,7 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
                               max={maxVerses}
                               value={p.endVerse}
                               onChange={(e) => updatePassage(p.id, { endVerse: Number(e.target.value) })}
-                              className="h-9 w-11 rounded-lg bg-background/60 text-center text-[10px]"
+                              className="h-9 w-11 rounded-lg bg-background/60 text-center text-xs"
                               placeholder="Fim"
                             />
                           </div>
@@ -359,7 +359,7 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
                             onChange={(e) => updatePassage(p.id, { isFullChapters: e.target.checked })}
                             className="h-3 w-3 rounded border-border/40"
                           />
-                          <Label htmlFor={`full-chapter-${p.id}`} className="text-[10px] text-muted-foreground cursor-pointer">
+                          <Label htmlFor={`full-chapter-${p.id}`} className="text-xs text-muted-foreground cursor-pointer">
                             Li o capítulo inteiro
                           </Label>
                         </div>
@@ -373,7 +373,7 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
 
           {/* Notes */}
           <div className="space-y-1.5">
-            <Label className="text-[10px] uppercase tracking-wider text-muted-foreground">Observações (Opcional)</Label>
+            <Label className="text-xs text-muted-foreground">Observações (Opcional)</Label>
             <Textarea
               placeholder="Alguma revelação ou dúvida sobre a leitura?"
               value={notes}

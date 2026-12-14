@@ -423,7 +423,7 @@ function GroupDetail() {
                         </Avatar>
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-semibold">{name}</p>
-                          <p className="text-[11px] text-muted-foreground">{timeAgo(a.created_at)}</p>
+                          <p className="text-xs text-muted-foreground">{timeAgo(a.created_at)}</p>
                         </div>
                         <div className="flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
                           <BookOpen className="h-3.5 w-3.5" />
@@ -449,10 +449,10 @@ function GroupDetail() {
                               onClick={() => toggleReaction(a.id, "fire")}
                               aria-label={r.myFire ? "Remover reação de fogo" : "Reagir com fogo"}
                               className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition ${
-                                r.myFire
-                                  ? "border-transparent bg-orange-500/20 text-orange-300"
-                                  : "border-border/60 bg-background/40 text-muted-foreground hover:text-foreground"
-                              }`}
+ r.myFire
+ ? "border-transparent bg-orange-500/20 text-orange-300"
+ : "border-border/60 bg-background/40 text-muted-foreground hover:text-foreground"
+ }`}
                             >
                               <Flame className="h-3.5 w-3.5" />
                               {r.fire > 0 && <span>{r.fire}</span>}
@@ -462,10 +462,10 @@ function GroupDetail() {
                               onClick={() => toggleReaction(a.id, "amen")}
                               aria-label={r.myAmen ? "Remover reação de amém" : "Reagir com amém"}
                               className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition ${
-                                r.myAmen
-                                  ? "border-transparent bg-primary/20 text-primary-glow"
-                                  : "border-border/60 bg-background/40 text-muted-foreground hover:text-foreground"
-                              }`}
+ r.myAmen
+ ? "border-transparent bg-primary/20 text-primary-glow"
+ : "border-border/60 bg-background/40 text-muted-foreground hover:text-foreground"
+ }`}
                             >
                               <Heart className="h-3.5 w-3.5" />
                               {r.amen > 0 && <span>{r.amen}</span>}
@@ -512,15 +512,15 @@ function GroupDetail() {
                         </Avatar>
                       )}
                       <div className={`max-w-[75%] rounded-2xl px-3.5 py-2 ${
-                        mine
-                          ? "gradient-primary text-primary-foreground"
-                          : "bg-background/70 text-foreground border border-border/60"
-                      }`}>
+ mine
+ ? "gradient-primary text-primary-foreground"
+ : "bg-background/70 text-foreground border border-border/60"
+ }`}>
                         {!mine && (
-                          <p className="mb-0.5 text-[11px] font-semibold opacity-80">{name}</p>
+                          <p className="mb-0.5 text-xs font-semibold opacity-80">{name}</p>
                         )}
                         <p className="whitespace-pre-wrap break-words text-sm">{m.message}</p>
-                        <p className={`mt-1 text-[10px] ${mine ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
+                        <p className={`mt-1 text-xs ${mine ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
                           {timeAgo(m.created_at)}
                         </p>
                       </div>
@@ -558,10 +558,10 @@ function GroupDetail() {
         {/* RANKING */}
         <TabsContent value="leaderboard" className="mt-5 space-y-2">
           <div className="mb-3">
-            <h3 className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+            <h3 className="text-xs font-medium text-muted-foreground">
               Ranking da semana
             </h3>
-            <p className="text-[11px] text-muted-foreground/80">Zera todo domingo</p>
+            <p className="text-xs text-muted-foreground/80">Zera todo domingo</p>
           </div>
           {loading ? (
             <div className="space-y-2 py-4">
@@ -604,14 +604,14 @@ function GroupDetail() {
                 <Card
                   key={m.user_id}
                   className={`flex items-center gap-3 border-border/60 bg-card/70 p-3 backdrop-blur-sm ${
-                    style?.ring ?? ""
-                  }`}
+ style?.ring ?? ""
+ }`}
                   aria-label={`${rank}º lugar, ${displayName}, ${isTied ? 'empate, ' : ''}${chapterText}`}
                 >
                   <span
                     className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                      style ? style.bg : "bg-accent/60 text-muted-foreground"
-                    }`}
+ style ? style.bg : "bg-accent/60 text-muted-foreground"
+ }`}
                     aria-hidden="true"
                   >
                     {style ? style.icon : rank}
@@ -623,7 +623,7 @@ function GroupDetail() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <p className="truncate text-sm font-semibold">{displayName}</p>
-                      {isTied && <span className="text-[10px] text-muted-foreground">(Empate)</span>}
+                      {isTied && <span className="text-xs text-muted-foreground">(Empate)</span>}
                     </div>
                     <p className="text-xs text-muted-foreground">
                       {chapterText}
@@ -641,7 +641,7 @@ function GroupDetail() {
 
         <TabsContent value="invite" className="mt-5">
           <Card className="border-border/60 bg-card/70 p-5 backdrop-blur-sm">
-            <h3 className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+            <h3 className="text-xs font-medium text-muted-foreground">
               Código de convite
             </h3>
             <p className="mt-2 font-mono text-2xl font-bold tracking-widest">
