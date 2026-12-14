@@ -54,12 +54,14 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
   ]);
 
   const [notes, setNotes] = useState("");
+  const [shareNotes, setShareNotes] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setReadingDate(initialDate || today);
     setNotes("");
+    setShareNotes(false);
 
 
     if (initialPassage) {
@@ -154,6 +156,14 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
       });
 
       if (logErr) throw logErr;
+
+      if (shareNotes && notes.trim() && logId) {
+        const { error: shareErr } = await supabase
+          .from("reading_logs")
+          .update({ share_notes: true })
+          .eq("id", logId as string);
+        if (shareErr) toast.error("A leitura foi salva, mas não foi possível compartilhar a observação.");
+      }
 
       toast.success("Leitura registrada com sucesso! 🔥");
       refresh();
@@ -370,6 +380,15 @@ export function LogReadingModal({ open, onOpenChange, userId, today, initialDate
               onChange={(e) => setNotes(e.target.value)}
               className="min-h-[80px] resize-none rounded-2xl bg-background/40"
             />
+            <label className="flex cursor-pointer items-start gap-2 pt-1 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                checked={shareNotes}
+                onChange={(e) => setShareNotes(e.target.checked)}
+              />
+              <span>Compartilhar esta observação com meus grupos</span>
+            </label>
           </div>
 
           <Button

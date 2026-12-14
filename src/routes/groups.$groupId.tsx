@@ -134,16 +134,12 @@ function GroupDetail() {
     setProfilesMap(pmap);
 
     const wkStart = weekStart();
-    const { data: logs } = await supabase
-      .from("reading_logs")
-      .select("user_id, chapters_count")
-      .in("user_id", ids)
-      .gte("reading_date", wkStart);
-      
-    const chapterMap = new Map<string, number>();
-    (logs ?? []).forEach((l) => {
-      chapterMap.set(l.user_id, (chapterMap.get(l.user_id) ?? 0) + (l.chapters_count ?? 0));
+    const { data: ranking } = await supabase.rpc("get_group_weekly_ranking", {
+      _group_id: groupId,
+      _week_start: wkStart,
     });
+    const chapterMap = new Map<string, number>();
+    (ranking ?? []).forEach((r) => chapterMap.set(r.user_id, r.chapters ?? 0));
     const stats: MemberStat[] = (profiles ?? []).map((p) => ({
       user_id: p.id,
       name: p.name,
@@ -181,34 +177,15 @@ function GroupDetail() {
   const fetchActivities = useCallback(async () => {
     if (!user || members.length === 0) return;
     setLoadingActivities(true);
-    const ids = members.map((m) => m.user_id);
-    const { data: logs } = await supabase
-      .from("reading_logs")
-      .select("id, user_id, created_at, reading_date, chapters_count, notes, plan_id")
-      .in("user_id", ids)
-      .order("created_at", { ascending: false })
-      .limit(50);
-
-    const planIds = Array.from(
-      new Set(((logs ?? []) as any[]).map((l) => l.plan_id).filter((x): x is string => !!x)),
-    );
-    const planMap = new Map<string, string>();
-    if (planIds.length > 0) {
-      const { data: plans } = await supabase
-        .from("reading_plans")
-        .select("id, title")
-        .in("id", planIds);
-      (plans ?? []).forEach((p) => planMap.set(p.id, p.title));
-    }
-
-    const feed: Activity[] = ((logs ?? []) as any[]).map((l) => ({
+    const { data: logs } = await supabase.rpc("get_group_activity", { _group_id: groupId, _limit: 50 });
+    const feed: Activity[] = (logs ?? []).map((l) => ({
       id: l.id,
       user_id: l.user_id,
       created_at: l.created_at,
       reading_date: l.reading_date,
       chapters_count: l.chapters_count,
       notes: l.notes,
-      plan_title: l.plan_id ? planMap.get(l.plan_id) ?? null : null,
+      plan_title: l.plan_title,
     }));
     
     setActivities(feed);
@@ -234,7 +211,7 @@ function GroupDetail() {
       });
       setReactions(map);
     }
-  }, [members, user]);
+  }, [members, user, groupId]);
 
   useEffect(() => {
     fetchActivities();

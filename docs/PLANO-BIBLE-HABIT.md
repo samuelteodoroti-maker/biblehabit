@@ -35,7 +35,7 @@ REGRAS
 
 
 ## PARTE 2: PRIVACIDADE E CONTA
-- [ ] 1. IMPORTANTE: as observações da leitura ("Alguma revelação ou dúvida?") aparecem para o grupo sem aviso. Torne todas privadas, inclusive as antigas. No registro, crie "Compartilhar esta observação com meus grupos", desligado por padrão. A proteção deve valer no banco, não só na tela.
+- [x] 1. IMPORTANTE: as observações da leitura ("Alguma revelação ou dúvida?") aparecem para o grupo sem aviso. Torne todas privadas, inclusive as antigas. No registro, crie "Compartilhar esta observação com meus grupos", desligado por padrão. A proteção deve valer no banco, não só na tela.
 - [ ] 2. "Esqueci minha senha" completo: pedir e-mail, receber link e criar senha nova. Mostre a mesma mensagem, exista ou não a conta.
 - [ ] 3. Páginas públicas /privacidade e /termos, com link no cadastro, no menu e no Suporte. Descreva só os dados que o app realmente guarda. Contato: WhatsApp (21) 95933-1138.
 - [ ] 4. Em Ajustes: "Baixar meus dados" e "Excluir minha conta", com confirmação e exclusão no servidor. Se a pessoa for dona de um grupo, ele passa ao membro mais antigo. Crie a página pública /excluir-conta explicando como pedir.

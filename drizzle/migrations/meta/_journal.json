@@ -15,6 +15,13 @@
       "when": 1797210068060,
       "tag": "0001_group_members_function_private_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797210421548,
+      "tag": "0002_protect_profile_fields_private_readings",
+      "breakpoints": true
     }
   ]
 }

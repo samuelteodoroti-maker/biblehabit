@@ -141,13 +141,11 @@ export const manageUserStatus = createServerFn({ method: "POST" })
     const { data: { user: admin } } = await supabase.auth.getUser();
     if (!admin) throw new Error("Unauthorized");
 
-    const { error } = await supabase
-      .from("profiles")
-      .update({ 
-        status: data.status,
-        suspension_reason: data.status === 'suspended' ? data.reason : null 
-      })
-      .eq("id", data.userId);
+    const { error } = await supabase.rpc("admin_set_user_status", {
+      _user_id: data.userId,
+      _status: data.status,
+      _reason: data.reason,
+    });
 
     if (error) throw new Error(error.message);
 

@@ -362,6 +362,7 @@ export type Database = {
           notes: string | null
           plan_id: string | null
           reading_date: string
+          share_notes: boolean
           updated_at: string | null
           user_id: string
         }
@@ -375,6 +376,7 @@ export type Database = {
           notes?: string | null
           plan_id?: string | null
           reading_date?: string
+          share_notes?: boolean
           updated_at?: string | null
           user_id: string
         }
@@ -387,6 +389,7 @@ export type Database = {
           notes?: string | null
           plan_id?: string | null
           reading_date?: string
+          share_notes?: boolean
           updated_at?: string | null
           user_id?: string
         }
@@ -608,6 +611,10 @@ export type Database = {
       }
     }
     Functions: {
+      admin_set_user_status: {
+        Args: { _reason: string; _status: string; _user_id: string }
+        Returns: undefined
+      }
       calculate_user_streak: {
         Args: { _user_id: string }
         Returns: {
@@ -624,6 +631,18 @@ export type Database = {
           reading_date: string
         }[]
       }
+      get_group_activity: {
+        Args: { _group_id: string; _limit?: number }
+        Returns: {
+          chapters_count: number
+          created_at: string
+          id: string
+          notes: string
+          plan_title: string
+          reading_date: string
+          user_id: string
+        }[]
+      }
       get_group_members: {
         Args: { _group_id: string }
         Returns: {
@@ -631,6 +650,13 @@ export type Database = {
           current_streak: number
           id: string
           name: string
+        }[]
+      }
+      get_group_weekly_ranking: {
+        Args: { _group_id: string; _week_start: string }
+        Returns: {
+          chapters: number
+          user_id: string
         }[]
       }
       get_reading_stats: {
@@ -674,6 +700,10 @@ export type Database = {
           p_user_id: string
         }
         Returns: string
+      }
+      shares_group_with_log_owner: {
+        Args: { _log_id: string }
+        Returns: boolean
       }
     }
     Enums: {
