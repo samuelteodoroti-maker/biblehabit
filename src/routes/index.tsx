@@ -78,6 +78,15 @@ function greeting() {
   return "Boa noite";
 }
 
+function isLateInDay(tz?: string | null): boolean {
+  try {
+    const h = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: tz || "America/Sao_Paulo" }).format(new Date()));
+    return h >= 20;
+  } catch {
+    return false;
+  }
+}
+
 function HomePage() {
   const navigate = useNavigate();
   const { user, isAdmin, role } = useAuth();
@@ -283,7 +292,7 @@ function HomePage() {
                 </Button>
                 {!registeredToday && (
                   <p className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:text-left">
-                    {streak > 0 ? "Faltam poucas horas para o fim do dia" : "Uma jornada de mil milhas começa agora"}
+                    {streak > 0 && isLateInDay((profile as { timezone?: string | null } | null)?.timezone) ? "Faltam poucas horas para o fim do dia" : "Uma jornada de mil milhas começa agora"}
                   </p>
                 )}
               </div>
@@ -369,6 +378,11 @@ function HomePage() {
                   disabled={!canUseVerseActions}
                   className="rounded-xl text-xs font-bold text-primary hover:bg-primary/5"
                   onClick={() => {
+                    if (!user) {
+                      toast.info("Entre para registrar sua leitura");
+                      navigate({ to: "/auth" });
+                      return;
+                    }
                     setInitialModalDate(today);
                     setInitialPassage({
                       bookId: dailyVerse.bookId,
