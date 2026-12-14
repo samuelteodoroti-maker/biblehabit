@@ -1,3 +1,4 @@
+import { FoundationsSection } from "@/components/FoundationsSection";
 import { weekLabel, fromIso, todayInTz, formatPassage, readingFor } from "@/lib/liturgical";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
@@ -280,6 +281,7 @@ function ProgressPage() {
         </span>
         <span aria-hidden="true" className="text-muted-foreground">›</span>
       </Link>
+      <FoundationsSection />
       <div className="mb-8 space-y-4">
         <h2 className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           Sua evolução

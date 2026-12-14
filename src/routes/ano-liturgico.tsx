@@ -118,6 +118,7 @@ function LiturgicalPage() {
         </section>
 
         <p className="text-center text-xs text-muted-foreground">Datas, cores e costumes podem variar entre as igrejas.</p>
+        <p className="text-center text-xs text-muted-foreground">Seguir o ano litúrgico é um apoio à leitura, não uma obrigação.</p>
       </div>
 
       <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
@@ -133,7 +134,7 @@ function LiturgicalPage() {
                 {Array.from({ length: open.end - open.start + 1 }, (_, i) => open.start + i).map((d) => (
                   <li key={d} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-2">
                     <span className="font-mono text-xs text-muted-foreground" style={{ color: colorOf(d) === "red" ? colorVar("red") : undefined }}>{fmt(d)}</span>
-                    <span className="truncate">{formatPassage(readingFor(d))}</span>
+                    <span className="truncate">{formatPassage(readingFor(d))}{toIso(d).slice(5) === "10-31" ? " · Dia da Reforma" : ""}</span>
                   </li>
                 ))}
               </ol>

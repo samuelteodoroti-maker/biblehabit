@@ -94,6 +94,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Bible Habit" },
       { property: "og:locale", content: "pt_BR" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://biblehabit.lovable.app/bible-habit-og-v3.png" },
+      { name: "twitter:image", content: "https://biblehabit.lovable.app/bible-habit-og-v3.png" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:card", content: "summary_large_image" },
 
       // Security Headers

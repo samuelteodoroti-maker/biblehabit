@@ -46,7 +46,7 @@ export function keyDates(y: number) {
 // ---------- leituras ----------
 const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const BOOK_BY_NAME = new Map(BIBLE_CANON.map((b) => [norm(b.name), b.id]));
-function p(ref: string): Passage {
+export function parseReference(ref: string): Passage {
   const m = ref.match(/^(.+?) (\d+)(?::(\d+)-(\d+))?$/);
   if (!m) throw new Error(`Referência inválida: ${ref}`);
   const bookId = BOOK_BY_NAME.get(norm(m[1]));
@@ -57,8 +57,8 @@ function p(ref: string): Passage {
 function list(src: string): Passage[] {
   return src.split(";").map((s) => s.trim()).flatMap((s) => {
     const r = s.match(/^(.+?) (\d+) a (\d+)$/);
-    if (!r) return [p(s)];
-    return Array.from({ length: +r[3] - +r[2] + 1 }, (_, i) => p(`${r[1]} ${+r[2] + i}`));
+    if (!r) return [parseReference(s)];
+    return Array.from({ length: +r[3] - +r[2] + 1 }, (_, i) => parseReference(`${r[1]} ${+r[2] + i}`));
   });
 }
 const chaptersOf = (bookName: string) => {
@@ -73,7 +73,7 @@ export const READINGS = {
   christmas: list("Lucas 2:1-20; João 1:1-18; Isaías 9:2-7; Mateus 2:13-23; Lucas 2:21-40; Colossenses 1:15-20; Salmos 90; Filipenses 2:5-11; Hebreus 1; 1 João 1; Tito 2:11-14; Salmos 72; Mateus 2:1-12"),
   lent: list("Joel 2:12-17; Salmos 51; Isaías 58; Mateus 6:1-18; Mateus 4:1-11; Gênesis 3; Deuteronômio 8; Salmos 32; Tiago 1:12-27; Romanos 5; Hebreus 4; Lucas 9:18-36; Gênesis 12:1-9; Gênesis 22:1-19; Salmos 27; Mateus 5:1-16; Mateus 7; Marcos 8:27-38; João 4:1-42; Êxodo 3:1-15; Êxodo 12:1-14; Êxodo 20:1-21; Salmos 130; Lucas 13:1-9; Lucas 18:9-14; Lucas 15; Oséias 14; Ezequiel 36:22-32; Salmos 103; 2 Coríntios 5:11-21; Efésios 2:1-10; João 9; João 11:1-45; Jeremias 31:31-34; Ezequiel 37:1-14; Salmos 22; Isaías 53; João 12:1-11; Marcos 10:32-45"),
   holyweek: list("Mateus 21:1-11; Mateus 21:12-17; Mateus 22:34-46; Mateus 26:1-16; João 13:1-35; João 19; Mateus 27:57-66; João 20:1-18"),
-  easter: [p("João 20:1-18"), ...list("Mateus 28; João 21; 1 Coríntios 15; 1 Pedro 1 a 5; Colossenses 1 a 4; 1 João 1 a 5; Filipenses 1 a 4; Efésios 1 a 6; João 14 a 17; Apocalipse 1 a 5; Apocalipse 21 a 22; Atos 1; Salmos 47; Joel 2:21-32; Isaías 44:1-5; João 7:37-39; Romanos 8; 1 Coríntios 12 a 13; Gálatas 5; Números 11:16-30; Atos 2")],
+  easter: [parseReference("João 20:1-18"), ...list("Mateus 28; João 21; 1 Coríntios 15; 1 Pedro 1 a 5; Colossenses 1 a 4; 1 João 1 a 5; Filipenses 1 a 4; Efésios 1 a 6; João 14 a 17; Apocalipse 1 a 5; Apocalipse 21 a 22; Atos 1; Salmos 47; Joel 2:21-32; Isaías 44:1-5; João 7:37-39; Romanos 8; 1 Coríntios 12 a 13; Gálatas 5; Números 11:16-30; Atos 2")],
   ordinary1: list("João 1 a 21; Provérbios 1 a 31; Eclesiastes 1 a 12"),
   ordinary2Tail: [
     ...list("Atos 1 a 28; Romanos 1 a 16; 1 Coríntios 1 a 16; 2 Coríntios 1 a 13; Gálatas 1 a 6; Efésios 1 a 6; Filipenses 1 a 4; Colossenses 1 a 4; 1 Tessalonicenses 1 a 5; 2 Tessalonicenses 1 a 3; 1 Timóteo 1 a 6; 2 Timóteo 1 a 4; Tito 1 a 3; Filemom 1"),

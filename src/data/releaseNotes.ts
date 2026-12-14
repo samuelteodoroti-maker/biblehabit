@@ -32,6 +32,18 @@ export type ReleaseNote = {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.9.0",
+    date: "2026-12-14",
+    title: "Novo selo e planos de Fundamentos",
+    summary: "O Bible Habit ganhou um novo selo e três planos curtos sobre os fundamentos da fé.",
+    features: [
+      "Seção \"Fundamentos\" em Planos: Cinco Solas, Palavra e Espírito, e Batismo e vida nova.",
+      "Convite para o plano Cinco Solas em 27 de outubro, terminando no Dia da Reforma.",
+      "O Dia da Reforma aparece marcado na tela Ano litúrgico.",
+    ],
+    improvements: ["Nova logo em selo, com anel dourado, chama, Chi-Rho e a Bíblia aberta.", "Nova imagem de compartilhamento."],
+  },
+  {
     version: "1.8.0",
     date: "2026-12-14",
     title: "Ano litúrgico e nova logo",

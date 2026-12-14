@@ -92,7 +92,7 @@ function AuthPage() {
 
         {/* Brand */}
         <div className="mb-10 flex flex-col items-center text-center">
-          <LogoMark className="h-20" />
+          <LogoMark full className="h-20" />
           <h1 className="mt-6 font-serif text-4xl tracking-tight">Bible Habit</h1>
           <p className="mt-3 max-w-[280px] text-sm leading-relaxed text-muted-foreground">
             Mantenha sua chama acesa. Construa o hábito de ler a Bíblia todos os dias.

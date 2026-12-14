@@ -5,7 +5,7 @@
  *  - NUNCA cacheia navegações, respostas de API, Supabase ou qualquer dado do usuário.
  *  - Versão no nome do cache garante que versões antigas sejam removidas na ativação.
  */
-const VERSION = "bible-habit-v4";
+const VERSION = "bible-habit-v5";
 const STATIC_CACHE = `${VERSION}-static`;
 const OFFLINE_URL = "/offline.html";
 
@@ -13,6 +13,8 @@ const STATIC_ASSETS = [
   OFFLINE_URL,
   "/manifest.webmanifest",
   "/favicon.png",
+  "/favicon.svg",
+  "/logo-full.svg",
   "/apple-touch-icon.png",
   "/icon-192.png",
   "/icon-512.png",
